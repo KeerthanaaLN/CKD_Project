@@ -1,6 +1,232 @@
-<mvc:View controllerName="ns.roleassignment.controller.roleScreen"
+
+<mvc:View
+    controllerName="ns.roleassignment.controller.roleScreen"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <Page id="page" title="{i18n>title}">
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true"
+>
+    <Page
+        id="page"
+        showHeader="true"
+        enableScrolling="false"
+        title=""
+    >
+        <customHeader>
+            <Toolbar>
+                <Image
+                    src="https://images.seeklogo.com/logo-png/36/2/royal-enfield-logo-png_seeklogo-361484.png"
+                    width="30px"
+                />
+
+                <Image
+                    src="https://www.royalenfield.com/content/dam/royal-enfield/india/logos/logo.svg"
+                    width="140px"
+                    press="onLogoPress"
+                    class="logoGap"
+                />
+
+                <ToolbarSpacer />
+
+                <Title
+                    text="QPR Role Assignment"
+                    level="H2"
+                />
+
+                <ToolbarSpacer />
+
+                <SearchField
+                    id="searchField"
+                    placeholder="Search by email..."
+                    width="260px"
+                    liveChange=".onSearch"
+                />
+
+                <MenuButton
+                    text="Excel"
+                    icon="sap-icon://excel-attachment"
+                    type="Emphasized"
+                    class="sapUiTinyMarginEnd"
+                >
+                    <menu>
+                        <Menu>
+                            <MenuItem
+                                text="Download Template"
+                                icon="sap-icon://download"
+                                press=".onDownloadExcel"
+                            />
+                            <MenuItem
+                                text="Upload Excel"
+                                icon="sap-icon://upload"
+                                press=".onUploadPress"
+                            />
+                        </Menu>
+                    </menu>
+                </MenuButton>
+            </Toolbar>
+        </customHeader>
+
+        <content>
+            <VBox
+                width="100%"
+                height="100%"
+                fitContainer="true"
+                alignItems="Center"
+                justifyContent="Start"
+                class="sapUiContentPadding"
+            >
+                <VBox
+                    width="96%"
+                    height="100%"
+                    renderType="Bare"
+                    class="sapUiSmallMarginTop"
+                >
+                    <ScrollContainer
+                        height="90vh"
+                        width="100%"
+                        vertical="true"
+                        horizontal="false"
+                        focusable="true"
+                    >
+                        <Table
+                            id="userTable"
+                            width="100%"
+                            inset="false"
+                            mode="MultiSelect"
+                            selectionChange=".onSelectionChange"
+                            growing="true"
+                            growingThreshold="14"
+                            alternateRowColors="true"
+                            sticky="HeaderToolbar,ColumnHeaders"
+                            items="{path: 'local>/assignments'}"
+                        >
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <ToolbarSpacer />
+
+                                    <Button
+                                        text="Create"
+                                        type="Emphasized"
+                                        icon="sap-icon://add"
+                                        press=".onCreate"
+                                    />
+
+                                    <Button
+                                        text="Update"
+                                        type="Default"
+                                        icon="sap-icon://edit"
+                                        enabled="{local>/updateEnabled}"
+                                        press=".onUpdate"
+                                    />
+
+                                    <Button
+                                        text="Save"
+                                        type="Accept"
+                                        icon="sap-icon://save"
+                                        enabled="{local>/saveEnabled}"
+                                        press=".onSave"
+                                    />
+
+                                    <Button
+                                        text="Delete"
+                                        type="Reject"
+                                        icon="sap-icon://delete"
+                                        enabled="{local>/deleteEnabled}"
+                                        press=".onDelete"
+                                    />
+                                </OverflowToolbar>
+                            </headerToolbar>
+
+                            <columns>
+                                <Column width="60%">
+                                    <HBox
+                                        alignItems="Center"
+                                        class="sapUiTinyMarginBegin"
+                                    >
+                                        <Title
+                                            text="Mail Address"
+                                            level="H6"
+                                        />
+                                    </HBox>
+                                </Column>
+
+                                <Column width="40%">
+                                    <HBox
+                                        alignItems="Center"
+                                        justifyContent="Center"
+                                    >
+                                        <Title
+                                            text="Role"
+                                            level="H6"
+                                        />
+                                    </HBox>
+                                </Column>
+
+                                <Column
+                                    width="5rem"
+                                    hAlign="Center"
+                                >
+                                    <Text text="" />
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <!-- Mail Address -->
+                                        <VBox>
+                                            <Text
+                                                text="{local>MailAddress}"
+                                                visible="{local>isDisplayMode}"
+                                            />
+
+                                            <Input
+                                                value="{local>MailAddress}"
+                                                visible="{local>isInEditMode}"
+                                                editable="{local>emailEditable}"
+                                                placeholder="Enter Mail Address"
+                                            />
+                                        </VBox>
+
+                                        <!-- Role -->
+                                        <VBox>
+                                            <Text
+                                                text="{local>NewRole}"
+                                                visible="{local>isDisplayMode}"
+                                            />
+
+                                            <Select
+                                                width="220px"
+                                                selectedKey="{local>NewRole}"
+                                                visible="{local>isInEditMode}"
+                                                enabled="{local>isInEditMode}"
+                                                change=".onRoleChange"
+                                                items="{path: 'approverModel>/Approvers'}"
+                                            >
+                                                <core:Item
+                                                    key="{approverModel>name}"
+                                                    text="{approverModel>name}"
+                                                />
+                                            </Select>
+                                        </VBox>
+
+                                        <!-- Cancel -->
+                                        <HBox justifyContent="Center">
+                                            <Button
+                                                icon="sap-icon://decline"
+                                                type="Transparent"
+                                                tooltip="Cancel"
+                                                visible="{local>isInEditMode}"
+                                                press=".onRowCancel"
+                                            />
+                                        </HBox>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </ScrollContainer>
+                </VBox>
+            </VBox>
+        </content>
     </Page>
 </mvc:View>

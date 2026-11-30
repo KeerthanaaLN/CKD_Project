@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "type": "module",
   "dependencies": {
-    "@sap/cds": "^10"
+    "@sap/cds": "10.2.1",
+    "mysql2": "^3.26.0"
   },
   "devDependencies": {
-    "@cap-js/sqlite": "^3",
-    "cds-plugin-ui5": "^0.17.0"
+    "@sap/cds-dk": "10.2.1",
+    "cds-plugin-ui5": "0.13.6"
   },
   "scripts": {
     "start": "cds-serve",
