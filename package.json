@@ -6,10 +6,16 @@
     "@sap/cds": "^10"
   },
   "devDependencies": {
-    "@cap-js/sqlite": "^3"
+    "@cap-js/sqlite": "^3",
+    "cds-plugin-ui5": "^0.17.0"
   },
   "scripts": {
-    "start": "cds-serve"
+    "start": "cds-serve",
+    "watch-ckd_ms": "cds watch --open ns.ckdms/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-role_assignment": "cds watch --open ns.roleassignment/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
-  "private": true
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ]
 }
