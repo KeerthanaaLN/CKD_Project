@@ -1,2 +1,2 @@
-namespace com.shop;
+
 
