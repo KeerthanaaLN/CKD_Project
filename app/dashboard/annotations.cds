@@ -1,0 +1,1 @@
+using CKDQPRService as service from '../../srv/service';
