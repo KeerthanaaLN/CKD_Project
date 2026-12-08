@@ -1,0 +1,688 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    xmlns:unified="sap.ui.unified"
+    controllerName="ns.ckdms.controller.Main"
+>
+    <Page
+        title="New QPR Request"
+        enableScrolling="true"
+    >
+        <content>
+            <VBox class="mainBackground sapUiSmallMargin">
+                <VBox class="sapUiSmallMarginBottom">
+                    <HBox
+                        wrap="Wrap"
+                        alignItems="End"
+                        class="sapUiSmallMarginBottom"
+                    >
+                        <!--  Invoice Number  -->
+                        <VBox class="sapUiTinyMarginEnd">
+                            <Label
+                                text="Invoice Number"
+                                required="true"
+                            />
+                            <Input
+                                id="invoiceInput"
+                                width="180px"
+                                value="{ckdModel>/header/InvoiceNo}"
+                                enabled="{ckdModel>/ui/invoiceEnabled}"
+                                showValueHelp="true"
+                                valueHelpOnly="true"
+                                valueHelpRequest=".onInvoiceValueHelp"
+                                placeholder="Select Invoice Number"
+                            />
+                        </VBox>
+                        <!--  Sales Order  -->
+                        <VBox class="sapUiTinyMarginEnd">
+                            <Label
+                                text="Sales Order"
+                                required="true"
+                            />
+                            <Input
+                                id="salesOrderInput"
+                                width="180px"
+                                value="{ckdModel>/header/SalesClaim}"
+                                enabled="{ckdModel>/ui/salesOrderEnabled}"
+                                showValueHelp="true"
+                                valueHelpOnly="true"
+                                valueHelpRequest=".onSalesOrderValueHelp"
+                                placeholder="Select Sales Order"
+                            />
+                        </VBox>
+                        <!--  Go Button  -->
+                        <VBox class="sapUiTinyMarginEnd">
+                            <Label text=" " />
+                            <Button
+                                text="Go"
+                                type="Emphasized"
+                                enabled="{ckdModel>/ui/goEnabled}"
+                                press=".onGoPress"
+                            />
+                        </VBox>
+                    </HBox>
+                    <!--  ================= ROW 2: Header detail fields =================  -->
+                    <HBox
+                        wrap="Wrap"
+                        alignItems="End"
+                        class="sapUiSmallMarginBottom"
+                    >
+                        <VBox class="sapUiTinyMarginEnd">
+                            <Label
+                                text="Date of Container Receipt"
+                                required="true"
+                            />
+                            <DatePicker
+                                id="contRecptDate"
+                                width="180px"
+                                enabled="{ckdModel>/ui/headerFieldsEnabled}"
+                                value="{ckdModel>/header/ContRecptDate}"
+                                displayFormat="dd.MM.yyyy"
+                                valueFormat="yyyy-MM-dd"
+                                maxDate="{ckdModel>/ui/todayDate}"
+                                placeholder="dd.MM.yyyy"
+                                change=".onHeaderDateChange"
+                            />
+                        </VBox>
+                        <VBox class="sapUiTinyMarginEnd">
+                            <Label
+                                text="Unpacking Date"
+                                required="true"
+                            />
+                            <DatePicker
+                                id="unpackDate"
+                                width="180px"
+                                enabled="{ckdModel>/ui/headerFieldsEnabled}"
+                                value="{ckdModel>/header/UnpackDate}"
+                                displayFormat="dd.MM.yyyy"
+                                valueFormat="yyyy-MM-dd"
+                                maxDate="{ckdModel>/ui/todayDate}"
+                                placeholder="dd.MM.yyyy"
+                                change=".onHeaderDateChange"
+                            />
+                        </VBox>
+                        <!--  Assembler ID  -->
+                        <VBox class="sapUiTinyMarginEnd">
+                            <Label
+                                text="Assembler ID"
+                                required="true"
+                            />
+                            <Input
+                                width="180px"
+                                editable="false"
+                                value="{ckdModel>/header/AssemblerId}"
+                                placeholder="Assembler ID"
+                            />
+                        </VBox>
+                        <VBox class="sapUiTinyMarginEnd">
+                            <Label
+                                text="Assembler Name"
+                                required="true"
+                            />
+                            <Input
+                                width="180px"
+                                editable="false"
+                                value="{ckdModel>/header/AssemblerName}"
+                                placeholder="Assembler Name"
+                            />
+                        </VBox>
+                        <VBox class="sapUiTinyMarginEnd">
+                            <Label
+                                text="Country"
+                                required="true"
+                            />
+                            <Input
+                                width="180px"
+                                editable="false"
+                                value="{ckdModel>/header/Country}"
+                                placeholder="Country"
+                            />
+                        </VBox>
+                        <VBox class="sapUiTinyMarginEnd">
+                            <Label
+                                text="Department"
+                                required="true"
+                            />
+                            <Select
+                                width="180px"
+                                selectedKey="{ckdModel>/header/Department}"
+                                enabled="{ckdModel>/ui/headerFieldsEnabled}"
+                                forceSelection="false"
+                            >
+                                <core:Item
+                                    key="CKD ASSY"
+                                    text="CKD ASSY"
+                                />
+                                <core:Item
+                                    key="ENGINE ASSY"
+                                    text="ENGINE ASSY"
+                                />
+                                <core:Item
+                                    key="FABRICATION"
+                                    text="FABRICATION"
+                                />
+                                <core:Item
+                                    key="PAINT SHOP"
+                                    text="PAINT SHOP"
+                                />
+                                <core:Item
+                                    key="VECHILE ASSY"
+                                    text="VECHILE ASSY"
+                                />
+                            </Select>
+                        </VBox>
+                        <VBox class="sapUiTinyMarginEnd">
+                            <Label
+                                text="Plant"
+                                required="true"
+                            />
+                            <Select
+                                width="180px"
+                                selectedKey="{ckdModel>/header/Plant}"
+                                enabled="{ckdModel>/ui/headerFieldsEnabled}"
+                                forceSelection="false"
+                            >
+                                <core:Item
+                                    key="2050"
+                                    text="2050"
+                                />
+                            </Select>
+                        </VBox>
+                    </HBox>
+                </VBox>
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    class="sapUiSmallMarginTop sapUiSmallMarginBottom"
+                >
+                    <Title
+                        text="QPR Request Line Items"
+                        level="H3"
+                    />
+                    <HBox>
+                        <Button
+                            text="Add Row"
+                            icon="sap-icon://add"
+                            type="Default"
+                            enabled="{ckdModel>/ui/headerFieldsEnabled}"
+                            press="onAddRow"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <Button
+                            text="Remove Row"
+                            icon="sap-icon://delete"
+                            type="Reject"
+                            enabled="{ckdModel>/ui/headerFieldsEnabled}"
+                            press="onRemoveRow"
+                        />
+                    </HBox>
+                </HBox>
+                <ScrollContainer
+                    horizontal="true"
+                    vertical="false"
+                    width="100%"
+                >
+                    <Table
+                        id="itemTable"
+                        items="{path: 'ckdModel>/items'}"
+                        mode="MultiSelect"
+                        growing="false"
+                        width="auto"
+                    >
+                        <columns>
+                            <Column width="13rem">
+                                <Label
+                                    text="Model Family"
+                                    required="true"
+                                />
+                            </Column>
+                            <Column width="11rem">
+                                <Label
+                                    text="Model Group"
+                                    required="true"
+                                />
+                            </Column>
+                            <Column width="13rem">
+                                <Label
+                                    text="Part Number"
+                                    required="true"
+                                />
+                            </Column>
+                            <Column width="13rem">
+                                <Label
+                                    text="Description"
+                                    required="true"
+                                />
+                            </Column>
+                            <Column width="13rem">
+                                <Label
+                                    text="Case Number"
+                                    required="true"
+                                />
+                            </Column>
+                            <Column width="13rem">
+                                <Label
+                                    text="HU Number"
+                                    required="true"
+                                />
+                            </Column>
+                            <Column width="9rem">
+                                <Label text="Billed Quantity" />
+                            </Column>
+                            <Column width="9rem">
+                                <Label
+                                    text="Claim Quantity"
+                                    required="true"
+                                />
+                            </Column>
+                            <Column width="13rem">
+                                <Label
+                                    text="Part Condition"
+                                    required="true"
+                                />
+                            </Column>
+                            <Column width="15rem">
+                                <Label
+                                    text="Packaging Condition"
+                                    required="true"
+                                />
+                            </Column>
+                            <Column width="14rem">
+                                <Label
+                                    text="Nature Of Defect"
+                                    required="true"
+                                />
+                            </Column>
+                            <Column width="14rem">
+                                <Label
+                                    text="Replacement / Rework"
+                                    required="true"
+                                />
+                            </Column>
+                            <!--  <Column width="14rem">
+                                <Label
+                                    text="Defect Status"
+                                    required="true"
+                                />
+                            </Column>  -->
+                            <Column width="14rem">
+                                <Label
+                                    text="Ownership"
+                                    required="true"
+                                />
+                            </Column>
+                            <Column width="220px">
+                                <Label
+                                    text="Images / Video"
+                                    required="true"
+                                />
+                            </Column>
+                            <Column width="9rem">
+                                <Label
+                                    text="UOM"
+                                    required="true"
+                                />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem vAlign="Middle">
+                                <cells>
+                                    <!--  1. Model Family dropdown  -->
+                                    <Select
+                                        selectedKey="{ckdModel>ModelFamily}"
+                                        change="onModelFamilyChange"
+                                        width="100%"
+                                        forceSelection="false"
+                                        items="{path: 'ckdModel>/modelFamilyList', templateShareable: false}"
+                                    >
+                                        <core:Item
+                                            key="{ckdModel>key}"
+                                            text="{ckdModel>text}"
+                                        />
+                                    </Select>
+                                    <!--  2. Model Group — auto-populated after family selected  -->
+                                    <Input
+                                        value="{ckdModel>ModelGroup}"
+                                        editable="false"
+                                        placeholder="Auto filled"
+                                        width="100%"
+                                    />
+                                    <ComboBox
+                                        selectedKey="{ckdModel>PartNumberInput}"
+                                        enabled="{ckdModel>PartEnabled}"
+                                        selectionChange=".onPartNumberSelectionChange"
+                                        change=".onPartNumberChange"
+                                        valueState="{ckdModel>PartNumberState}"
+                                        valueStateText="{ckdModel>PartNumberStateText}"
+                                        showValueStateMessage="true"
+                                        filterSecondaryValues="true"
+                                        showSecondaryValues="true"
+                                        width="100%"
+                                        placeholder="Select Part Number"
+                                        items="{
+        path: 'ckdModel>ModelCodeList',
+        templateShareable: false
+    }"
+                                    >
+                                        <core:ListItem
+                                            key="{ckdModel>key}"
+                                            text="{ckdModel>text}"
+                                            additionalText="{ckdModel>addtext}"
+                                        />
+                                    </ComboBox>
+                                    <Input
+                                        value="{ckdModel>ModelDesc}"
+                                        width="100%"
+                                        editable="false"
+                                        placeholder="Description"
+                                    />
+                                    <!--  Case Number  -->
+                                    <Select
+                                        selectedKey="{ckdModel>CaseNumber}"
+                                        change="onCaseNumberChange"
+                                        enabled="{ckdModel>PartSelected}"
+                                        forceSelection="false"
+                                        width="100%"
+                                        items="{path:'ckdModel>CaseNumberList', templateShareable:false}"
+                                    >
+                                        <core:Item
+                                            key="{ckdModel>key}"
+                                            text="{ckdModel>text}"
+                                        />
+                                    </Select>
+                                    <Input
+                                        value="{ckdModel>HuNumber}"
+                                        editable="false"
+                                        width="100%"
+                                    />
+                                    <Input
+                                        value="{ckdModel>BilledQty}"
+                                        editable="false"
+                                        width="100%"
+                                    />
+                                    <!--  5. Quantity  -->
+                                    <Input
+                                        value="{ckdModel>ClaimQty}"
+                                        type="Number"
+                                        width="100%"
+                                        placeholder="Enter Quantity"
+                                        enabled="{= !!${ckdModel>CaseNumber} }"
+                                        liveChange=".onClaimQtyChange"
+                                        change=".onClaimQtyChange"
+                                        valueState="{ckdModel>ClaimQtyState}"
+                                        valueStateText="{ckdModel>ClaimQtyStateText}"
+                                        showValueStateMessage="true"
+                                    />
+                                    <!--  7. Part Condition  -->
+                                    <Select
+                                        selectedKey="{ckdModel>PartCond}"
+                                        width="100%"
+                                        forceSelection="false"
+                                        enabled="{ckdModel>/ui/headerFieldsEnabled}"
+                                    >
+                                        <core:Item
+                                            key="Good"
+                                            text="Good"
+                                        />
+                                        <core:Item
+                                            key="Not Good"
+                                            text="Not Good"
+                                        />
+                                        <core:Item
+                                            key="Used"
+                                            text="Used"
+                                        />
+                                    </Select>
+                                    <!--  8. Packaging Condition  -->
+                                    <!--  Packaging Condition  -->
+                                    <Select
+                                        selectedKey="{ckdModel>PackagingCond}"
+                                        width="100%"
+                                        forceSelection="false"
+                                        enabled="{ckdModel>/ui/headerFieldsEnabled}"
+                                    >
+                                        <core:Item
+                                            key="Not Good"
+                                            text="Not Good"
+                                        />
+                                        <core:Item
+                                            key="Damaged"
+                                            text="Damaged"
+                                        />
+                                        <core:Item
+                                            key="Good"
+                                            text="Good"
+                                        />
+                                        <core:Item
+                                            key="Partial"
+                                            text="Partial"
+                                        />
+                                    </Select>
+                                    <!--  9. Nature of Defect  -->
+                                    <!--  Nature of Defect  -->
+                                    <Select
+                                        selectedKey="{ckdModel>NatureDefect}"
+                                        width="100%"
+                                        forceSelection="false"
+                                        enabled="{ckdModel>/ui/headerFieldsEnabled}"
+                                    >
+                                        <core:Item
+                                            key="Damage"
+                                            text="Damage"
+                                        />
+                                        <core:Item
+                                            key="Mismatch-Simliarpart"
+                                            text="Mismatch-Simliarpart"
+                                        />
+                                        <core:Item
+                                            key="Missing in Nos"
+                                            text="Missing in Nos"
+                                        />
+                                        <core:Item
+                                            key="Part Defect-Not FN"
+                                            text="Part Defect-Not FN"
+                                        />
+                                        <core:Item
+                                            key="Wrong Parts"
+                                            text="Wrong Parts"
+                                        />
+                                        <core:Item
+                                            key="Material is Bend"
+                                            text="Material is Bend"
+                                        />
+                                        <core:Item
+                                            key="Rust"
+                                            text="Rust"
+                                        />
+                                    </Select>
+                                    <!--  11. Defect Condition  -->
+                                    <!--  Replacement / Rework  -->
+                                    <Select
+                                        selectedKey="{ckdModel>ReplRework}"
+                                        width="100%"
+                                        forceSelection="false"
+                                        enabled="{ckdModel>/ui/headerFieldsEnabled}"
+                                    >
+                                        <core:Item
+                                            key="Replacement"
+                                            text="Replacement"
+                                        />
+                                        <core:Item
+                                            key="Rework"
+                                            text="Rework"
+                                        />
+                                    </Select>
+                                    <!--  Ownership  -->
+                                    <!--  Ownership  -->
+                                    <Select
+                                        selectedKey="{ckdModel>Ownership}"
+                                        width="100%"
+                                        forceSelection="false"
+                                        enabled="{ckdModel>/ui/headerFieldsEnabled}"
+                                        change="onOwnershipChange"
+                                    >
+                                        <core:Item
+                                            key="QPR Responsible-RE"
+                                            text="QPR Responsible-RE"
+                                        />
+                                        <core:Item
+                                            key="QPR Responsible-Assembler"
+                                            text="QPR Responsible-Assembler"
+                                        />
+                                    </Select>
+                                    <VBox>
+
+    <!-- Upload Images and Video -->
+
+    <unified:FileUploader
+        buttonOnly="true"
+        buttonText="Upload Image / Video"
+        multiple="true"
+        uploadOnChange="false"
+        sameFilenameAllowed="true"
+        fileType="jpg,jpeg,png,webp,mp4,webm"
+        enabled="{ckdModel>/ui/headerFieldsEnabled}"
+        change=".onMediaUpload"
+    />
+
+    <!-- Row Specific Image Preview -->
+
+    <HBox
+        alignItems="Center"
+        class="sapUiTinyMarginTop"
+    >
+
+        <Image
+            src="{path: 'ckdModel>Images', formatter: '.getFirstImage'}"
+            width="60px"
+            height="60px"
+            decorative="false"
+            densityAware="false"
+            press=".onImagePreviewAll"
+            visible="{= ${ckdModel>Images}.length > 0 }"
+            class="imgThumb"
+        />
+
+        <Button
+            text="{path: 'ckdModel>Images', formatter: '.getRemainingCount'}"
+            visible="{= ${ckdModel>Images}.length > 1 }"
+            type="Transparent"
+            press=".onImagePreviewAll"
+            tooltip="View All Images"
+        />
+
+    </HBox>
+
+    <!-- Row Specific Video Preview -->
+
+    <HBox
+        visible="{= !!${ckdModel>Video/src} }"
+        alignItems="Center"
+        class="sapUiTinyMarginTop"
+    >
+
+        <Button
+            icon="sap-icon://media-play"
+            type="Transparent"
+            tooltip="Preview Video"
+            press=".onVideoPreview"
+        />
+
+        <Text
+            text="{ckdModel>Video/fileName}"
+            wrapping="true"
+            width="120px"
+        />
+
+        <Button
+            icon="sap-icon://delete"
+            type="Transparent"
+            tooltip="Remove Video"
+            press=".onRemoveVideo"
+        />
+
+    </HBox>
+
+</VBox>
+                                    <!--  6. UOM dropdown  -->
+                                    <Input
+                                        value="{ckdModel>Uom}"
+                                        width="100%"
+                                        placeholder="Enter UOM"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </ScrollContainer>
+                <!--  <HBox
+                    justifyContent="End"
+                    class="sapUiSmallMarginTop sapUiSmallMarginBottom"
+                >
+                    <Button
+                        text="Submit"
+                        type="Emphasized"
+                        icon="sap-icon://accept"
+                        press="onSubmit"
+                        class="sapUiTinyMarginEnd"
+                    />
+
+                    <Button
+                        text="Cancel"
+                        type="Reject"
+                        icon="sap-icon://decline"
+                        press="onCancel"
+                    />
+                </HBox>  -->
+                <Dialog
+                    id="imagePreviewDialog"
+                    title="Image Preview"
+                    contentWidth="700px"
+                    contentHeight="500px"
+                    stretchOnPhone="true"
+                >
+                    <content>
+                        <VBox />
+                    </content>
+                    <endButton>
+                        <Button
+                            text="Close"
+                            press="onClosePreview"
+                        />
+                    </endButton>
+                </Dialog>
+            </VBox>
+        </content>
+        <footer>
+            <Toolbar>
+
+                <ToolbarSpacer />
+                <Button
+                    text="Save as Draft"
+                    icon="sap-icon://save"
+                    type="Emphasized"
+                    press="onSaveAsDraft"
+                    enabled="{ckdModel>/ui/actionButtonsEnabled}"
+                    class="sapUiTinyMarginEnd"
+                />
+                <Button
+                    text="Submit"
+                    type="Success"
+                    icon="sap-icon://accept"
+                    press="onSubmit"
+                    enabled="{ckdModel>/ui/actionButtonsEnabled}"
+                    class="sapUiTinyMarginEnd"
+                />
+                <Button
+                    text="Cancel"
+                    type="Reject"
+                    icon="sap-icon://decline"
+                    press="onCancel"
+                    enabled="{ckdModel>/ui/actionButtonsEnabled}"
+                />
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

@@ -19,5 +19,12 @@
   "private": true,
   "workspaces": [
     "app/*"
-  ]
+  ],
+  "cds": {
+    "server": {
+        "body_parser": {
+            "limit": "100mb"
+        }
+    }
+}
 }

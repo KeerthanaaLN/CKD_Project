@@ -1,25 +1,186 @@
 using ckd.qpr as db from '../db/schema';
 
+@cds.server.body_parser.limit: '100mb'
+
 service CKDQPRService {
-    entity RoleAssignment as projection on db.RoleAssignment;
-    entity QPRHeaderSet as projection on db.QPRHeader;
-    entity QPRItemSet as projection on db.QPRItem;
-    entity QPRDocumentSet as projection on db.QPRDocument;
-    entity QPRApprovalSet as projection on db.QPRApproval;
-    entity PackCondtionSet as projection on db.PackCondtion;
-    entity PartConditionSet as projection on db.PartCondition;
-    entity DefectNatureSet as projection on db.DefectNature;
-    entity DefectConditionSet as projection on db.DefectCondition;
-    entity Role_QPRNumberSet as projection on db.Role_QPRNumber;
-    entity QPRApprvHeaderItemSet as projection on db.QPRApprvHeaderItem;
-    entity SalesInvoiceSetSet as projection on db.SalesInvoiceSet;
-    entity HeaderItemSetSet as projection on db.HeaderItemSet;
-    entity QPRHeaderDraftSet as projection on db.QPRHeaderDraft;
-    entity QPRItemDraftSet as projection on db.QPRItemDraft;
-    entity QPRDocumentDraftSet as projection on db.QPRDocumentDraft;
-    entity CommoditySet as projection on db.CommoditySet;
-    entity RoleSpecificAssignmentSet as projection on db.RoleSpecificAssignment;
-    entity QPRHeaderItemDashSet as projection on db.QPRHeaderItemDash;
-    entity CaseDimensionSet as projection on db.CaseDimension;
-    entity DepartmentSet as projection on db.Department;
+
+    // =============================================
+    // ENTITY PROJECTIONS
+    // =============================================
+
+    entity RoleAssignment
+        as projection on db.RoleAssignment;
+
+    @readonly
+    entity QPRHeaderSet
+        as projection on db.QPRHeader;
+
+    @readonly
+    entity QPRApprvHeaderItemSet
+        as projection on db.QPRApprvHeaderItem;
+
+    @readonly
+    entity QPRDocumentSet
+        as projection on db.QPRDocument;
+
+    entity QPRApprovalSet
+        as projection on db.QPRApproval;
+
+    entity Role_QPRNumberSet
+        as projection on db.Role_QPRNumber;
+
+    @readonly
+    entity SalesInvoiceSetSet
+        as projection on db.SalesInvoiceSet;
+
+    @readonly
+    entity HeaderItemSetSet
+        as projection on db.HeaderItemSet;
+
+    entity QPRDocumentDraftSet
+        as projection on db.QPRDocumentDraft;
+
+    // entity RoleSpecificAssignmentSet
+    //     as projection on db.RoleSpecificAssignment;
+
+    entity CaseDimensionSet
+        as projection on db.CaseDimension;
+
+
+    // =============================================
+    // DRAFT RESPONSE
+    // =============================================
+
+    type DraftResponse {
+
+        exist     : Boolean;
+        HeaderData : LargeString;
+        ItemData   : LargeString;
+        ModifiedAt : Timestamp;
+
+    }
+
+
+    // =============================================
+    // SAVE QPR DRAFT
+    // =============================================
+
+    action saveQPRDraft(
+
+        Mail       : String(241),
+        InvoiceNo  : String(10),
+        SalesClaim : String(10),
+        HeaderData : LargeString,
+        ItemData   : LargeString
+
+    ) returns Boolean;
+
+
+    // =============================================
+    // FETCH QPR DRAFT
+    // =============================================
+
+    action getQPRDraft(
+
+        Mail       : String(241),
+        InvoiceNo  : String(10),
+        SalesClaim : String(10)
+
+    ) returns DraftResponse;
+
+
+    // =============================================
+    // DELETE QPR DRAFT
+    // =============================================
+
+    action deleteQPRDraft(
+
+        Mail       : String(241),
+        InvoiceNo  : String(10),
+        SalesClaim : String(10)
+
+    ) returns Boolean;
+
+
+    // =============================================
+    // AVAILABLE CLAIM QUANTITY RESPONSE
+    // =============================================
+
+    type ClaimQuantityResponse {
+
+        ModelFamily : String(40);
+        ModelCode   : String(40);
+        CaseNumber  : String(20);
+
+        BilledQty   : Decimal(15,3);
+        ConsumedQty : Decimal(15,3);
+        AvailableQty: Decimal(15,3);
+
+    }
+
+
+    // =============================================
+    // FETCH AVAILABLE CLAIM QUANTITY
+    // =============================================
+
+    action getAvailableClaimQuantity(
+
+        Mail       : String(241),
+        InvoiceNo  : String(10),
+        SalesClaim : String(10)
+
+    ) returns many ClaimQuantityResponse;
+
+
+    // =============================================
+    // QPR SUBMISSION RESPONSE
+    // =============================================
+
+    type SubmitQPRResponse {
+
+        success         : Boolean;
+        message         : String(500);
+        QprNumber       : String(25);
+        ProcessingCount : Integer;
+        SubmittedItems  : Integer;
+        SubmittedDocs   : Integer;
+
+    }
+
+
+    // =============================================
+    // SUBMIT QPR REQUEST
+    // =============================================
+
+    action submitQPR(
+
+        Mail       : String(241),
+        InvoiceNo  : String(10),
+        SalesClaim : String(10),
+        HeaderData : LargeString,
+        ItemData   : LargeString
+
+    ) returns SubmitQPRResponse;
+
+
+    @readonly
+entity QPRStageMasterSet
+    as projection on db.QPRStageMaster;
+
+@readonly
+entity QPRStageApproverMappingSet
+    as projection on db.QPRStageApproverMapping;
+
+@readonly
+entity QPRWorkflowTaskSet
+    as projection on db.QPRWorkflowTask;
+
+
+action getMyPendingQPRs(
+
+    Mail  : String(241),
+    Stage : String(2)
+
+) returns many QPRHeaderSet;
+
 }

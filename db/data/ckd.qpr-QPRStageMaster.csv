@@ -1,0 +1,4 @@
+Stage,StageName,RoleName,ScreenName,NextStage,IsFinal,Active
+01,Assembler QPR Raise,Assembler,Main,02,false,true
+02,QPR Acceptance,QPR Acceptance CKD Assembler Quality,QprAcceptance,03,false,true
+03,CKD Quality,CKD Quality,CkdQuality,04,false,true

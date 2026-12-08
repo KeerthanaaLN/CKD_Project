@@ -1,1 +1,201 @@
-Mail,LogisticsCostingRemarks,AwbNumber,ApprovalFlag,TotalFrtCost,CurrencySd,TotalMatCost,InvoiceNew,Ownership,OwnershipName,SalesClaim,SalesClaimNew,Commodity,CreatedBy,ModeOfTrnsprt,PartialApproval,PartCond,ReplRework,AssemblerId,PackagingCond,AssemblerName,NatureDefect,Country,QualityRemarks,CountryCode,ModelCode,DispatchPlant,ModelDesc,ProjectComments,QprNumber,Quantity,Remarks,InvoiceNo,Plant,Department,ContRecptDate,UnpackDate,Currency,CurrentStep,OverallStat,ReqRaiseDate,Status,ItemNo,ModelFamily,ModelGroup,CaseNumber,HuNumber,DefectType,ClaimQty,ApprvdQty,DispatchQty,AcknldgQty,Uom,UnitCost,WeightEa,DispatchDate
+Mail,InvoiceNo,SalesClaim,AssemblerId,AssemblerName,Country,CountryCode,CurrencySd,Currency,ModelFamily,ModelGroup,ModelCode,ModelDesc,CaseNumber,HuNumber,Uom,BilledQty
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350001,Brake Lever,CASE0110101,HU0110101,NOS,20
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350001,Brake Lever,CASE0110102,HU0110102,NOS,30
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350001,Brake Lever,CASE0110103,HU0110103,NOS,40
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350001,Brake Lever,CASE0110104,HU0110104,NOS,50
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350001,Brake Lever,CASE0110105,HU0110105,NOS,60
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350002,Clutch Lever,CASE0110201,HU0110201,NOS,20
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350002,Clutch Lever,CASE0110202,HU0110202,NOS,30
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350002,Clutch Lever,CASE0110203,HU0110203,NOS,40
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350002,Clutch Lever,CASE0110204,HU0110204,NOS,50
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350002,Clutch Lever,CASE0110205,HU0110205,NOS,60
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350003,Fuel Tank,CASE0110301,HU0110301,NOS,20
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350003,Fuel Tank,CASE0110302,HU0110302,NOS,30
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350003,Fuel Tank,CASE0110303,HU0110303,NOS,40
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350003,Fuel Tank,CASE0110304,HU0110304,NOS,50
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350003,Fuel Tank,CASE0110305,HU0110305,NOS,60
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0110401,HU0110401,NOS,20
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0110402,HU0110402,NOS,30
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0110403,HU0110403,NOS,40
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0110404,HU0110404,NOS,50
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0110405,HU0110405,NOS,60
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350005,Front Mudguard,CASE0110501,HU0110501,NOS,20
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350005,Front Mudguard,CASE0110502,HU0110502,NOS,30
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350005,Front Mudguard,CASE0110503,HU0110503,NOS,40
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350005,Front Mudguard,CASE0110504,HU0110504,NOS,50
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350005,Front Mudguard,CASE0110505,HU0110505,NOS,60
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350001,Handlebar,CASE0120101,HU0120101,NOS,20
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350001,Handlebar,CASE0120102,HU0120102,NOS,30
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350001,Handlebar,CASE0120103,HU0120103,NOS,40
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350001,Handlebar,CASE0120104,HU0120104,NOS,50
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350001,Handlebar,CASE0120105,HU0120105,NOS,60
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350002,Seat Assembly,CASE0120201,HU0120201,NOS,20
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350002,Seat Assembly,CASE0120202,HU0120202,NOS,30
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350002,Seat Assembly,CASE0120203,HU0120203,NOS,40
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350002,Seat Assembly,CASE0120204,HU0120204,NOS,50
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350002,Seat Assembly,CASE0120205,HU0120205,NOS,60
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350003,Rear Mudguard,CASE0120301,HU0120301,NOS,20
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350003,Rear Mudguard,CASE0120302,HU0120302,NOS,30
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350003,Rear Mudguard,CASE0120303,HU0120303,NOS,40
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350003,Rear Mudguard,CASE0120304,HU0120304,NOS,50
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350003,Rear Mudguard,CASE0120305,HU0120305,NOS,60
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350004,Tail Lamp,CASE0120401,HU0120401,NOS,20
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350004,Tail Lamp,CASE0120402,HU0120402,NOS,30
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350004,Tail Lamp,CASE0120403,HU0120403,NOS,40
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350004,Tail Lamp,CASE0120404,HU0120404,NOS,50
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350004,Tail Lamp,CASE0120405,HU0120405,NOS,60
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350005,Side Stand,CASE0120501,HU0120501,NOS,20
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350005,Side Stand,CASE0120502,HU0120502,NOS,30
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350005,Side Stand,CASE0120503,HU0120503,NOS,40
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350005,Side Stand,CASE0120504,HU0120504,NOS,50
+abinaya.kumanan@laderatechnology.com,55029075,834896,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350005,Side Stand,CASE0120505,HU0120505,NOS,60
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350001,Brake Lever,CASE0210101,HU0210101,NOS,20
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350001,Brake Lever,CASE0210102,HU0210102,NOS,30
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350001,Brake Lever,CASE0210103,HU0210103,NOS,40
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350001,Brake Lever,CASE0210104,HU0210104,NOS,50
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350001,Brake Lever,CASE0210105,HU0210105,NOS,60
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350002,Clutch Lever,CASE0210201,HU0210201,NOS,20
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350002,Clutch Lever,CASE0210202,HU0210202,NOS,30
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350002,Clutch Lever,CASE0210203,HU0210203,NOS,40
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350002,Clutch Lever,CASE0210204,HU0210204,NOS,50
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350002,Clutch Lever,CASE0210205,HU0210205,NOS,60
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350003,Fuel Tank,CASE0210301,HU0210301,NOS,20
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350003,Fuel Tank,CASE0210302,HU0210302,NOS,30
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350003,Fuel Tank,CASE0210303,HU0210303,NOS,40
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350003,Fuel Tank,CASE0210304,HU0210304,NOS,50
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350003,Fuel Tank,CASE0210305,HU0210305,NOS,60
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0210401,HU0210401,NOS,20
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0210402,HU0210402,NOS,30
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0210403,HU0210403,NOS,40
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0210404,HU0210404,NOS,50
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0210405,HU0210405,NOS,60
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350005,Front Mudguard,CASE0210501,HU0210501,NOS,20
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350005,Front Mudguard,CASE0210502,HU0210502,NOS,30
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350005,Front Mudguard,CASE0210503,HU0210503,NOS,40
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350005,Front Mudguard,CASE0210504,HU0210504,NOS,50
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Classic 350,A,CL350005,Front Mudguard,CASE0210505,HU0210505,NOS,60
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350001,Handlebar,CASE0220101,HU0220101,NOS,20
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350001,Handlebar,CASE0220102,HU0220102,NOS,30
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350001,Handlebar,CASE0220103,HU0220103,NOS,40
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350001,Handlebar,CASE0220104,HU0220104,NOS,50
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350001,Handlebar,CASE0220105,HU0220105,NOS,60
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350002,Seat Assembly,CASE0220201,HU0220201,NOS,20
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350002,Seat Assembly,CASE0220202,HU0220202,NOS,30
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350002,Seat Assembly,CASE0220203,HU0220203,NOS,40
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350002,Seat Assembly,CASE0220204,HU0220204,NOS,50
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350002,Seat Assembly,CASE0220205,HU0220205,NOS,60
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350003,Rear Mudguard,CASE0220301,HU0220301,NOS,20
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350003,Rear Mudguard,CASE0220302,HU0220302,NOS,30
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350003,Rear Mudguard,CASE0220303,HU0220303,NOS,40
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350003,Rear Mudguard,CASE0220304,HU0220304,NOS,50
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350003,Rear Mudguard,CASE0220305,HU0220305,NOS,60
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350004,Tail Lamp,CASE0220401,HU0220401,NOS,20
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350004,Tail Lamp,CASE0220402,HU0220402,NOS,30
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350004,Tail Lamp,CASE0220403,HU0220403,NOS,40
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350004,Tail Lamp,CASE0220404,HU0220404,NOS,50
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350004,Tail Lamp,CASE0220405,HU0220405,NOS,60
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350005,Side Stand,CASE0220501,HU0220501,NOS,20
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350005,Side Stand,CASE0220502,HU0220502,NOS,30
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350005,Side Stand,CASE0220503,HU0220503,NOS,40
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350005,Side Stand,CASE0220504,HU0220504,NOS,50
+abinaya.kumanan@laderatechnology.com,55030849,836039,ASM001,Siam Motor Assembly Co.,Thailand,TH,THB,INR,Meteor 350,B,MT350005,Side Stand,CASE0220505,HU0220505,NOS,60
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350001,Brake Lever,CASE0310101,HU0310101,NOS,20
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350001,Brake Lever,CASE0310102,HU0310102,NOS,30
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350001,Brake Lever,CASE0310103,HU0310103,NOS,40
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350001,Brake Lever,CASE0310104,HU0310104,NOS,50
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350001,Brake Lever,CASE0310105,HU0310105,NOS,60
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350002,Clutch Lever,CASE0310201,HU0310201,NOS,20
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350002,Clutch Lever,CASE0310202,HU0310202,NOS,30
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350002,Clutch Lever,CASE0310203,HU0310203,NOS,40
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350002,Clutch Lever,CASE0310204,HU0310204,NOS,50
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350002,Clutch Lever,CASE0310205,HU0310205,NOS,60
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350003,Fuel Tank,CASE0310301,HU0310301,NOS,20
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350003,Fuel Tank,CASE0310302,HU0310302,NOS,30
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350003,Fuel Tank,CASE0310303,HU0310303,NOS,40
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350003,Fuel Tank,CASE0310304,HU0310304,NOS,50
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350003,Fuel Tank,CASE0310305,HU0310305,NOS,60
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0310401,HU0310401,NOS,20
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0310402,HU0310402,NOS,30
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0310403,HU0310403,NOS,40
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0310404,HU0310404,NOS,50
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0310405,HU0310405,NOS,60
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350005,Front Mudguard,CASE0310501,HU0310501,NOS,20
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350005,Front Mudguard,CASE0310502,HU0310502,NOS,30
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350005,Front Mudguard,CASE0310503,HU0310503,NOS,40
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350005,Front Mudguard,CASE0310504,HU0310504,NOS,50
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Classic 350,A,CL350005,Front Mudguard,CASE0310505,HU0310505,NOS,60
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350001,Handlebar,CASE0320101,HU0320101,NOS,20
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350001,Handlebar,CASE0320102,HU0320102,NOS,30
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350001,Handlebar,CASE0320103,HU0320103,NOS,40
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350001,Handlebar,CASE0320104,HU0320104,NOS,50
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350001,Handlebar,CASE0320105,HU0320105,NOS,60
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350002,Seat Assembly,CASE0320201,HU0320201,NOS,20
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350002,Seat Assembly,CASE0320202,HU0320202,NOS,30
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350002,Seat Assembly,CASE0320203,HU0320203,NOS,40
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350002,Seat Assembly,CASE0320204,HU0320204,NOS,50
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350002,Seat Assembly,CASE0320205,HU0320205,NOS,60
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350003,Rear Mudguard,CASE0320301,HU0320301,NOS,20
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350003,Rear Mudguard,CASE0320302,HU0320302,NOS,30
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350003,Rear Mudguard,CASE0320303,HU0320303,NOS,40
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350003,Rear Mudguard,CASE0320304,HU0320304,NOS,50
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350003,Rear Mudguard,CASE0320305,HU0320305,NOS,60
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350004,Tail Lamp,CASE0320401,HU0320401,NOS,20
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350004,Tail Lamp,CASE0320402,HU0320402,NOS,30
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350004,Tail Lamp,CASE0320403,HU0320403,NOS,40
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350004,Tail Lamp,CASE0320404,HU0320404,NOS,50
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350004,Tail Lamp,CASE0320405,HU0320405,NOS,60
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350005,Side Stand,CASE0320501,HU0320501,NOS,20
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350005,Side Stand,CASE0320502,HU0320502,NOS,30
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350005,Side Stand,CASE0320503,HU0320503,NOS,40
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350005,Side Stand,CASE0320504,HU0320504,NOS,50
+keerthanaa.ln@laderatechnology.com,55028769,834598,ASM002,Brasil Moto Montagem Ltda.,Brazil,BR,BRL,INR,Meteor 350,C,MT350005,Side Stand,CASE0320505,HU0320505,NOS,60
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350001,Brake Lever,CASE0410101,HU0410101,NOS,20
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350001,Brake Lever,CASE0410102,HU0410102,NOS,30
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350001,Brake Lever,CASE0410103,HU0410103,NOS,40
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350001,Brake Lever,CASE0410104,HU0410104,NOS,50
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350001,Brake Lever,CASE0410105,HU0410105,NOS,60
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350002,Clutch Lever,CASE0410201,HU0410201,NOS,20
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350002,Clutch Lever,CASE0410202,HU0410202,NOS,30
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350002,Clutch Lever,CASE0410203,HU0410203,NOS,40
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350002,Clutch Lever,CASE0410204,HU0410204,NOS,50
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350002,Clutch Lever,CASE0410205,HU0410205,NOS,60
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350003,Fuel Tank,CASE0410301,HU0410301,NOS,20
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350003,Fuel Tank,CASE0410302,HU0410302,NOS,30
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350003,Fuel Tank,CASE0410303,HU0410303,NOS,40
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350003,Fuel Tank,CASE0410304,HU0410304,NOS,50
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350003,Fuel Tank,CASE0410305,HU0410305,NOS,60
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0410401,HU0410401,NOS,20
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0410402,HU0410402,NOS,30
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0410403,HU0410403,NOS,40
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0410404,HU0410404,NOS,50
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350004,Headlamp Assembly,CASE0410405,HU0410405,NOS,60
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350005,Front Mudguard,CASE0410501,HU0410501,NOS,20
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350005,Front Mudguard,CASE0410502,HU0410502,NOS,30
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350005,Front Mudguard,CASE0410503,HU0410503,NOS,40
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350005,Front Mudguard,CASE0410504,HU0410504,NOS,50
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Classic 350,A,CL350005,Front Mudguard,CASE0410505,HU0410505,NOS,60
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350001,Handlebar,CASE0420101,HU0420101,NOS,20
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350001,Handlebar,CASE0420102,HU0420102,NOS,30
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350001,Handlebar,CASE0420103,HU0420103,NOS,40
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350001,Handlebar,CASE0420104,HU0420104,NOS,50
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350001,Handlebar,CASE0420105,HU0420105,NOS,60
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350002,Seat Assembly,CASE0420201,HU0420201,NOS,20
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350002,Seat Assembly,CASE0420202,HU0420202,NOS,30
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350002,Seat Assembly,CASE0420203,HU0420203,NOS,40
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350002,Seat Assembly,CASE0420204,HU0420204,NOS,50
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350002,Seat Assembly,CASE0420205,HU0420205,NOS,60
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350003,Rear Mudguard,CASE0420301,HU0420301,NOS,20
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350003,Rear Mudguard,CASE0420302,HU0420302,NOS,30
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350003,Rear Mudguard,CASE0420303,HU0420303,NOS,40
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350003,Rear Mudguard,CASE0420304,HU0420304,NOS,50
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350003,Rear Mudguard,CASE0420305,HU0420305,NOS,60
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350004,Tail Lamp,CASE0420401,HU0420401,NOS,20
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350004,Tail Lamp,CASE0420402,HU0420402,NOS,30
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350004,Tail Lamp,CASE0420403,HU0420403,NOS,40
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350004,Tail Lamp,CASE0420404,HU0420404,NOS,50
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350004,Tail Lamp,CASE0420405,HU0420405,NOS,60
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350005,Side Stand,CASE0420501,HU0420501,NOS,20
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350005,Side Stand,CASE0420502,HU0420502,NOS,30
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350005,Side Stand,CASE0420503,HU0420503,NOS,40
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350005,Side Stand,CASE0420504,HU0420504,NOS,50
+elakiya.karthik@laderatechnology.com,55031001,836101,ASM003,Auto Group A PVT LTD,Nepal,NP,NPR,INR,Meteor 350,C,MT350005,Side Stand,CASE0420505,HU0420505,NOS,60
