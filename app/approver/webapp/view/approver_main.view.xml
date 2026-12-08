@@ -1,0 +1,304 @@
+<mvc:View
+    controllerName="ns.approver.controller.approver_main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page
+        showHeader="false"
+        class="backgroundContainer">
+
+        <content>
+
+            <VBox
+                width="100%"
+                height="100%">
+
+                <!-- HEADER -->
+
+                <OverflowToolbar
+                    height="60px"
+                    style="Clear"
+                    class="approverHeader">
+
+                    <Image
+                        src="https://images.seeklogo.com/logo-png/36/2/royal-enfield-logo-png_seeklogo-361484.png"
+                        width="30px"/>
+
+                    <Image
+                        src="https://www.royalenfield.com/content/dam/royal-enfield/india/logos/logo.svg"
+                        width="140px"
+                        class="logoGap"/>
+
+                    <ToolbarSeparator/>
+
+                    <Title
+                        text="QPR Application"
+                        titleStyle="H4"/>
+
+                    <Text
+                        text="(Approver Portal)"
+                        class="sapUiTinyMarginBegin"/>
+
+                    <ToolbarSpacer/>
+
+                </OverflowToolbar>
+
+                <!-- WELCOME SECTION -->
+
+                <VBox
+                    class="sapUiLargeMarginBegin sapUiLargeMarginTop">
+
+                    <Text
+                        text="APPROVAL HUB"
+                        class="sapUiTinyMarginBottom"/>
+
+                    <Title
+                        text="Every approval"
+                        titleStyle="H1"/>
+
+                    <Text
+                        text="Review, evaluate and approve with confidence."
+                        class="sapUiSmallMarginTop"/>
+
+                </VBox>
+
+                <!-- APPROVER TILES -->
+
+                <FlexBox
+                    wrap="Wrap"
+                    justifyContent="Center"
+                    alignItems="Center"
+                    width="100%"
+                    class="sapUiMediumMarginTop">
+
+                    <items>
+
+                        <!-- ================================= -->
+                        <!-- APPROVER 1 - STAGE 02             -->
+                        <!-- ================================= -->
+
+                        <GenericTile
+                            press=".onTilePress"
+                            class="sapUiSmallMargin compactTile"
+                            frameType="TwoByOne"
+                            state="{= ${roleVisibility>/QPR Acceptance CKD Assembler Quality} ? 'Loaded' : 'Disabled'}">
+
+                            <customData>
+
+                                <core:CustomData
+                                    key="routeTarget"
+                                    value="RouteApprover1"/>
+
+                            </customData>
+
+                            <TileContent>
+
+                                <HBox
+                                    width="100%"
+                                    justifyContent="SpaceBetween"
+                                    alignItems="Center">
+
+                                    <VBox justifyContent="Center">
+
+                                        <Text
+                                            text="APPROVER 1"
+                                            wrapping="false"/>
+
+                                        <Title
+                                            text="QPR Acceptance CKD Assembler Quality"
+                                            wrapping="true"
+                                            titleStyle="H6"/>
+
+                                        <ObjectStatus
+                                            text="{= ${roleVisibility>/QPR Acceptance CKD Assembler Quality} ? 'Authorized' : 'Not Authorized'}"
+                                            state="{= ${roleVisibility>/QPR Acceptance CKD Assembler Quality} ? 'Success' : 'None'}"/>
+
+                                    </VBox>
+
+                                    <Avatar
+                                        src="sap-icon://task"
+                                        displaySize="M"
+                                        displayShape="Circle"
+                                        backgroundColor="Accent1"/>
+
+                                </HBox>
+
+                            </TileContent>
+
+                        </GenericTile>
+
+                        <!-- ================================= -->
+                        <!-- APPROVER 2 - STAGE 03             -->
+                        <!-- ================================= -->
+
+                        <GenericTile
+                            press=".onTilePress"
+                            class="sapUiSmallMargin compactTile"
+                            frameType="TwoByOne"
+                            state="{= ${roleVisibility>/Manufacturing Quality} ? 'Loaded' : 'Disabled'}">
+
+                            <customData>
+
+                                <core:CustomData
+                                    key="routeTarget"
+                                    value="RouteApprover2"/>
+
+                            </customData>
+
+                            <TileContent>
+
+                                <HBox
+                                    width="100%"
+                                    justifyContent="SpaceBetween"
+                                    alignItems="Center">
+
+                                    <VBox>
+
+                                        <Text
+                                            text="APPROVER 2"
+                                            wrapping="false"/>
+
+                                        <Title
+                                            text="Manufacturing Quality"
+                                            wrapping="true"
+                                            titleStyle="H6"/>
+
+                                        <ObjectStatus
+                                            text="{= ${roleVisibility>/Manufacturing Quality} ? 'Authorized' : 'Not Authorized'}"
+                                            state="{= ${roleVisibility>/Manufacturing Quality} ? 'Success' : 'None'}"/>
+
+                                    </VBox>
+
+                                    <Avatar
+                                        src="sap-icon://quality-issue"
+                                        displaySize="M"
+                                        displayShape="Circle"
+                                        backgroundColor="Accent2"/>
+
+                                </HBox>
+
+                            </TileContent>
+
+                        </GenericTile>
+
+                        <!-- ================================= -->
+                        <!-- APPROVER 3 - STAGE 04             -->
+                        <!-- ================================= -->
+
+                        <GenericTile
+                            press=".onTilePress"
+                            class="sapUiSmallMargin compactTile"
+                            frameType="TwoByOne"
+                            state="{= ${roleVisibility>/CKD Quality} ? 'Loaded' : 'Disabled'}">
+
+                            <customData>
+
+                                <core:CustomData
+                                    key="routeTarget"
+                                    value="RouteApprover3"/>
+
+                            </customData>
+
+                            <TileContent>
+
+                                <HBox
+                                    width="100%"
+                                    justifyContent="SpaceBetween"
+                                    alignItems="Center">
+
+                                    <VBox>
+
+                                        <Text
+                                            text="APPROVER 3"
+                                            wrapping="false"/>
+
+                                        <Title
+                                            text="CKD Quality"
+                                            wrapping="true"
+                                            titleStyle="H6"/>
+
+                                        <ObjectStatus
+                                            text="{= ${roleVisibility>/CKD Quality} ? 'Authorized' : 'Not Authorized'}"
+                                            state="{= ${roleVisibility>/CKD Quality} ? 'Success' : 'None'}"/>
+
+                                    </VBox>
+
+                                    <Avatar
+                                        src="sap-icon://inspection"
+                                        displaySize="M"
+                                        displayShape="Circle"
+                                        backgroundColor="Accent6"/>
+
+                                </HBox>
+
+                            </TileContent>
+
+                        </GenericTile>
+
+                        <!-- ================================= -->
+                        <!-- APPROVER 4 - STAGE 05             -->
+                        <!-- ================================= -->
+
+                        <GenericTile
+                            press=".onTilePress"
+                            class="sapUiSmallMargin compactTile"
+                            frameType="TwoByOne"
+                            state="{= ${roleVisibility>/Project Team - Parts Details} ? 'Loaded' : 'Disabled'}">
+
+                            <customData>
+
+                                <core:CustomData
+                                    key="routeTarget"
+                                    value="RouteApprover4"/>
+
+                            </customData>
+
+                            <TileContent>
+
+                                <HBox
+                                    width="100%"
+                                    justifyContent="SpaceBetween"
+                                    alignItems="Center">
+
+                                    <VBox>
+
+                                        <Text
+                                            text="APPROVER 4"
+                                            wrapping="false"/>
+
+                                        <Title
+                                            text="Project Team - Parts Details"
+                                            wrapping="true"
+                                            titleStyle="H6"/>
+
+                                        <ObjectStatus
+                                            text="{= ${roleVisibility>/Project Team - Parts Details} ? 'Authorized' : 'Not Authorized'}"
+                                            state="{= ${roleVisibility>/Project Team - Parts Details} ? 'Success' : 'None'}"/>
+
+                                    </VBox>
+
+                                    <Avatar
+                                        src="sap-icon://complete"
+                                        displaySize="M"
+                                        displayShape="Circle"
+                                        backgroundColor="Accent5"/>
+
+                                </HBox>
+
+                            </TileContent>
+
+                        </GenericTile>
+
+                    </items>
+
+                </FlexBox>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

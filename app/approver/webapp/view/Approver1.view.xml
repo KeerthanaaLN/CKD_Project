@@ -1,0 +1,405 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified"
+    controllerName="ns.approver.controller.Approver1"
+>
+    <Page
+        id="Page1"
+        showHeader="true"
+    >
+        <customHeader>
+            <Toolbar>
+                <Button
+                    icon="sap-icon://nav-back"
+                    type="Transparent"
+                    press=".onBack"
+                />
+                <Image
+                    src="https://www.motolandiasrl.com/web/img/brand/royal-logo.png"
+                    width="150px"
+                />
+                <ToolbarSeparator />
+                <Title
+                    text="Approver 1"
+                    level="H1"
+                />
+                <ToolbarSpacer />
+            </Toolbar>
+        </customHeader>
+        <content>
+            <VBox width="95%">
+                <Panel
+                    class="sapUiMediumMarginBegin sapUiMediumMarginTop"
+                    backgroundDesign="Solid"
+                >
+                    <content>
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center"
+                        >
+                            <HBox
+                                alignItems="Center"
+                                class="sapUiSmallMarginBegin sapUiMediumMarginTop sapUiMediumMarginBottom"
+                            >
+                                <VBox class="sapUiSmallMarginEnd">
+                                    <Label text="Assembler Id" />
+                                    <ComboBox
+                                        width="16rem"
+                                        selectedKey="{viewModel>/selectedAssemblerId}"
+                                        change=".onAssemblerChange"
+                                        filterSecondaryValues="true"
+                                        showSecondaryValues="true"
+                                        items="{path:'viewModel>/assemblerList', templateShareable:false}"
+                                    >
+                                        <core:ListItem
+                                            key="{viewModel>AssemblerId}"
+                                            text="{viewModel>AssemblerId} - {viewModel>AssemblerName}"
+                                        />
+                                    </ComboBox>
+                                </VBox>
+                                <VBox class="sapUiSmallMarginEnd">
+                                    <Label text="QPR Number" />
+                                    <Select
+                                        width="16rem"
+                                        selectedKey="{viewModel>/selectedQPR}"
+                                        forceSelection="false"
+                                        change=".onQPRChange"
+                                        items="{viewModel>/qprList}"
+                                    >
+                                        <core:Item
+                                            key="{viewModel>SelectionKey}"
+                                            text="{viewModel>QprNumber}"
+                                        />
+                                    </Select>
+                                </VBox>
+                                <VBox class="sapUiSmallMarginEnd">
+                                    <Label text="Invoice Number" />
+                                    <Input
+                                        width="8rem"
+                                        value="{viewModel>/selectedInvoice}"
+                                        editable="false"
+                                    />
+                                </VBox>
+                                <VBox class="sapUiSmallMarginEnd">
+                                    <Label text="Sales Order" />
+                                    <Input
+                                        width="8rem"
+                                        value="{viewModel>/selectedSO}"
+                                        editable="false"
+                                    />
+                                </VBox>
+                                <VBox>
+                                    <Label text=" " />
+                                    <Button
+                                        text="Go"
+                                        type="Emphasized"
+                                        press=".onGoPress"
+                                    />
+                                </VBox>
+                            </HBox>
+                            <HBox
+                                alignItems="End"
+                                class="sapUiSmallMarginEnd"
+                            >
+                                <VBox>
+                                    <Label
+                                        text="Remarks"
+                                        required="true"
+                                    />
+                                    <TextArea
+                                        width="17rem"
+                                        rows="3"
+                                        value="{viewModel>/remarks}"
+                                        placeholder="Enter remarks"
+                                    />
+                                </VBox>
+                            </HBox>
+                        </HBox>
+                    </content>
+                </Panel>
+                <Panel
+                    headerText="QPR Approval Items"
+                    class="sapUiMediumMarginBegin sapUiMediumMarginTop"
+                    backgroundDesign="Solid"
+                >
+                    <content>
+                        <ScrollContainer
+                            horizontal="true"
+                            vertical="true"
+                            width="100%"
+                        >
+                            <Table
+                                id="lineItemTable1"
+                                class="lockedSelection"
+                                width="1600px"
+                                inset="false"
+                                items="{viewModel>/lineItems}"
+                                mode="MultiSelect"
+                                selectionChange=".onSelectionChange"
+                                alternateRowColors="true"
+                                growing="true"
+                                growingThreshold="15"
+                            >
+                                <columns>
+                                    <Column width="8rem">
+                                        <Text text="Model Family" />
+                                    </Column>
+                                    <Column width="8rem">
+                                        <Text text="Model Group" />
+                                    </Column>
+                                    <Column width="8rem">
+                                        <Text text="Case Number" />
+                                    </Column>
+                                    <Column width="8rem">
+                                        <Text text="HU Number" />
+                                    </Column>
+                                    <Column width="8rem">
+                                        <Text text="Part No" />
+                                    </Column>
+                                    <Column width="10rem">
+                                        <Text text="Description" />
+                                    </Column>
+                                    <Column width="8rem">
+                                        <Text text="Quantity" />
+                                    </Column>
+                                    <Column width="8rem">
+                                        <Text text="Part Condition" />
+                                    </Column>
+                                    <Column width="10rem">
+                                        <Text text="Packaging Condition" />
+                                    </Column>
+                                    <Column width="8rem">
+                                        <Text text="Nature Of Defect" />
+                                    </Column>
+                                    <Column width="10rem">
+                                        <Text text="Replacement/Rework" />
+                                    </Column>
+                                    <Column width="10rem">
+                                        <Label
+                                            text="Defect Status"
+                                            required="true"
+                                        />
+                                    </Column>
+                                    <!--  <Column width="10rem">
+                                        <Text text="Ownership" />
+                                    </Column>  -->
+                                    <Column width="10rem">
+                                        <Text text="Ownership" />
+                                    </Column>
+                                    <!-- <Column width="10rem">
+                                        <Text text="Ownership Name" />
+                                    </Column> -->
+                                    <Column width="8rem">
+                                        <Text text="Images / Video" />
+                                    </Column>
+                                    <!--  <Column width="8rem">
+                                        <Text text="Invoice Number" />
+                                    </Column>
+
+                                    <Column width="8rem">
+                                        <Text text="Sale Order" />
+                                    </Column>  -->
+                                    <Column width="12rem">
+                                        <Text
+                                            text="Date Of Container Receipt"
+                                        />
+                                    </Column>
+                                    <Column width="10rem">
+                                        <Text text="Unpacking Date" />
+                                    </Column>
+                                    <Column width="10rem">
+                                        <Text text="Assembler Name" />
+                                    </Column>
+                                    <Column width="8rem">
+                                        <Text text="Country" />
+                                    </Column>
+                                    <Column width="8rem">
+                                        <Text text="Department" />
+                                    </Column>
+                                    <Column width="10rem">
+                                        <Text text="Request Raising Date" />
+                                    </Column>
+                                    <Column width="5rem">
+                                        <Text text="UOM" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text
+                                                text="{viewModel>ModelFamily}"
+                                            />
+                                            <Text
+                                                text="{viewModel>ModelGroup}"
+                                            />
+                                            <Text
+                                                text="{viewModel>CaseNumber}"
+                                            />
+                                            <Text text="{viewModel>HuNumber}" />
+                                            <Text
+                                                text="{viewModel>ModelCode}"
+                                            />
+                                            <Text
+                                                text="{viewModel>ModelDesc}"
+                                            />
+                                            <Text text="{viewModel>ClaimQty}" />
+                                            <Text text="{viewModel>PartCond}" />
+                                            <Text
+                                                text="{viewModel>PackagingCond}"
+                                            />
+                                            <Text
+                                                text="{viewModel>NatureDefect}"
+                                            />
+                                            <Text
+                                                text="{viewModel>ReplRework}"
+                                            />
+                                            <Select
+                                                selectedKey="{viewModel>DefectType}"
+                                                width="100%"
+                                                forceSelection="false"
+                                                items="{viewModel>/defectTypeList}"
+                                            >
+                                                <core:Item
+                                                    key="{viewModel>key}"
+                                                    text="{viewModel>text}"
+                                                />
+                                            </Select>
+                                            <!--  <Text
+                                                text="{viewModel>Ownership}"
+                                            />  -->
+                                            <Text
+                                                text="{viewModel>Ownership}"
+                                            />
+                                            <!-- <Text
+                                                text="{viewModel>OwnershipName}"
+                                            /> -->
+                                            <VBox
+                                                class="sapUiTinyMarginBegin"
+                                                alignItems="Start"
+                                            >
+                                                <!--  IMAGE + COUNT  -->
+                                                <HBox
+                                                    alignItems="Center"
+                                                    visible="{ path: 'viewModel>Images', formatter: '.hasImage' }"
+                                                >
+                                                    <Image
+                                                        src="{ path: 'viewModel>Images', formatter: '.getFirstImage' }"
+                                                        width="40px"
+                                                        height="40px"
+                                                        decorative="false"
+                                                        press=".onImagePreviewAll"
+                                                    />
+                                                    <Text
+                                                        text="{ path: 'viewModel>Images', formatter: '.getImageCount' }"
+                                                        visible="{ path: 'viewModel>Images', formatter: '.hasMultipleImages' }"
+                                                        class="sapUiTinyMarginBegin"
+                                                    />
+                                                </HBox>
+                                                <!--  VIDEO ICON + VIDEO NAME  -->
+                                                <HBox
+                                                    alignItems="Center"
+                                                    visible="{ path: 'viewModel>Images', formatter: '.hasVideo' }"
+                                                    class="sapUiTinyMarginTop"
+                                                >
+                                                    <Button
+                                                        icon="sap-icon://media-play"
+                                                        type="Transparent"
+                                                        tooltip="Preview Video"
+                                                        press=".onImagePreviewAll"
+                                                    />
+                                                    <Text
+                                                        text="{ path: 'viewModel>Images', formatter: '.getVideoName' }"
+                                                        class="sapUiTinyMarginBegin"
+                                                    />
+                                                </HBox>
+                                            </VBox>
+                                            <!--  <Text
+                                                text="{viewModel>InvoiceNo}"
+                                            />
+                                            <Text
+                                                text="{viewModel>SalesClaim}"
+                                            />  -->
+                                            <Text
+                                                text="{ path: 'viewModel>ContRecptDate', formatter: '.formatDate' }"
+                                            />
+                                            <Text
+                                                text="{ path: 'viewModel>UnpackDate', formatter: '.formatDate' }"
+                                            />
+                                            <Text
+                                                text="{viewModel>AssemblerName}"
+                                            />
+                                            <Text text="{viewModel>Country}" />
+                                            <Text
+                                                text="{viewModel>Department}"
+                                            />
+                                            <Text
+                                                text="{ path: 'viewModel>ReqRaiseDate', formatter: '.formatDate' }"
+                                            />
+                                            <Text text="{viewModel>Uom}" />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </ScrollContainer>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="Approve"
+                    type="Accept"
+                    icon="sap-icon://accept"
+                    press=".onApprove"
+                    enabled="{viewModel>/approveEnabled}"
+                />
+                <Button
+                    text="Reject"
+                    type="Reject"
+                    icon="sap-icon://decline"
+                    class="sapUiTinyMarginBegin"
+                    press=".onReject"
+                    enabled="{viewModel>/rejectEnabled}"
+                />
+                <!--  <Button
+                    text="Revert"
+                    type="Emphasized"
+                    icon="sap-icon://undo"
+                    class="sapUiTinyMarginBegin"
+                    press=".resetScreen"
+                />  -->
+            </Toolbar>
+        </footer>
+    </Page>
+    <Dialog
+        id="imagePreviewDialog1"
+        contentWidth="600px"
+        contentHeight="400px"
+        resizable="true"
+        draggable="true"
+    >
+        <customHeader>
+            <Toolbar>
+                <Title text="Uploaded Images" />
+                <ToolbarSpacer />
+                <Button
+                    text="Download"
+                    icon="sap-icon://download"
+                    type="Transparent"
+                    tooltip="Download all uploaded files"
+                    press=".onDownloadAll"
+                />
+            </Toolbar>
+        </customHeader>
+        <endButton>
+            <Button
+                text="Close"
+                press=".onClosePreview"
+            />
+        </endButton>
+    </Dialog>
+</mvc:View>

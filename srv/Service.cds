@@ -183,4 +183,27 @@ action getMyPendingQPRs(
 
 ) returns many QPRHeaderSet;
 
+
+type QPRDecisionItem {
+    ItemNo     : String(4);
+    DefectType : String(20);
+}
+
+type QPRDecisionResponse {
+    success   : Boolean;
+    message   : String(500);
+    QprNumber : String(25);
+    NextStage : String(2);
+}
+
+action processQPRAcceptance(
+    Mail       : String(241),
+    QprNumber  : String(25),
+    InvoiceNo  : String(10),
+    SalesClaim : String(10),
+    Decision   : String(10),
+    Remarks    : String(100),
+    Items      : many QPRDecisionItem
+) returns QPRDecisionResponse;
+
 }
