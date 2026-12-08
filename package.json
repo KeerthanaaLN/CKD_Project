@@ -16,7 +16,8 @@
     "watch-ckd_ms": "cds watch --open ns.ckdms/index.html?sap-ui-xx-viewCache=false --livereload false",
     "watch-role_assignment": "cds watch --open ns.roleassignment/index.html?sap-ui-xx-viewCache=false --livereload false",
     "watch-approver": "cds watch --open ns.approver/index.html?sap-ui-xx-viewCache=false --livereload false",
-    "watch-dashboard": "cds watch --open ns.dashboard/index.html?sap-ui-xx-viewCache=false --livereload false"
+    "watch-dashboard": "cds watch --open ns.dashboard/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-qprstatusupdate": "cds watch --open qprstatusupdate/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
   "private": true,
   "workspaces": [

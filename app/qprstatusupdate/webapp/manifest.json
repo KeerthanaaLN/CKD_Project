@@ -1,0 +1,117 @@
+{
+  "_version": "1.90.0",
+  "sap.app": {
+    "id": "qprstatusupdate",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.34.0",
+      "toolsId": "ab8b7a24-2d42-4f34-8840-b7fdad53b12d"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/ckdqpr/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.154.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "qprstatusupdate.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "qprstatusupdate.view",
+        "async": true,
+        "viewPath": "qprstatusupdate.view"
+      },
+      "routes": [
+        {
+          "name": "Routeqpr_status_update",
+          "pattern": ":?query:",
+          "target": [
+            "Targetqpr_status_update"
+          ]
+        }
+      ],
+      "targets": {
+        "Targetqpr_status_update": {
+          "id": "qpr_status_update",
+          "name": "qpr_status_update"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "qprstatusupdate.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
