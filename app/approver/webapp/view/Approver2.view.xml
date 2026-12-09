@@ -367,14 +367,26 @@
                                                 selectedKey="{viewModel>Commodity}"
                                                 placeholder="Select / Search Commodity"
                                                 required="true"
-                                                showSecondaryValues="false"
-                                                filterSecondaryValues="false"
-                                                items="{ path: 'viewModel>/commodityList', templateShareable: false }"
                                                 change=".onCommodityChange"
                                             >
                                                 <core:Item
-                                                    key="{viewModel>Commodity}"
-                                                    text="{viewModel>Commodity}"
+                                                    key="Casting"
+                                                    text="Casting"
+                                                />
+
+                                                <core:Item
+                                                    key="Electrical"
+                                                    text="Electrical"
+                                                />
+
+                                                <core:Item
+                                                    key="Fasteners"
+                                                    text="Fasteners"
+                                                />
+
+                                                <core:Item
+                                                    key="Sheet Metal"
+                                                    text="Sheet Metal"
                                                 />
                                             </ComboBox>
                                             <Text

@@ -57,7 +57,6 @@ sap.ui.define([
                     qprList: [],
                     allRoleData: [],
                     lineItems: [],
-                    commodityList: [],
                     ownershipList: [],
                     approveEnabled: false,
                     rejectEnabled: false
@@ -322,7 +321,6 @@ sap.ui.define([
             [
                 "lineItems",
                 "ownershipList",
-                "commodityList"
             ].forEach(key => {
 
                 model.setProperty("/" + key, []);
@@ -590,20 +588,6 @@ sap.ui.define([
 
                 // Commodity dropdown
 
-                const commodityList = Array.from(
-                    new Set(
-                        rows.map(item => item.Commodity)
-                            .filter(Boolean)
-                    )
-                ).map(Commodity => ({
-                    Commodity
-                }));
-
-                model.setProperty(
-                    "/commodityList",
-                    commodityList
-                );
-
                 model.setProperty(
                     "/lineItems",
                     rows
@@ -674,17 +658,49 @@ sap.ui.define([
 
         onCommodityChange: function (event) {
 
-            const context = event.getSource()
-                .getBindingContext("viewModel");
+            const comboBox = event.getSource();
 
-            if (context) {
+            const context = comboBox.getBindingContext(
+                "viewModel"
+            );
 
-                this._vm().setProperty(
-                    context.getPath() + "/Commodity",
-                    event.getSource().getValue().trim()
+            if (!context) {
+                return;
+            }
+
+            const allowedCommodities = [
+                "Casting",
+                "Electrical",
+                "Fasteners",
+                "Sheet Metal"
+            ];
+
+            const selectedKey = comboBox.getSelectedKey();
+
+            const valid = allowedCommodities.includes(
+                selectedKey
+            );
+
+            if (!valid) {
+
+                comboBox.setSelectedKey("");
+                comboBox.setValue("");
+                comboBox.setValueState("Error");
+                comboBox.setValueStateText(
+                    "Please select a valid Commodity"
                 );
 
+            } else {
+
+                comboBox.setValueState("None");
+
             }
+
+            this._vm().setProperty(
+                context.getPath() + "/Commodity",
+                valid ? selectedKey : ""
+            );
+
         },
 
         // =============================================
@@ -787,7 +803,7 @@ sap.ui.define([
             if (!remarks || remarks.length > 100) {
 
                 throw new Error(
-                    "Enter remarks (maximum 100 characters)"
+                    "Please Enter remarks"
                 );
 
             }
@@ -825,8 +841,12 @@ sap.ui.define([
                             item.ApprvdQty,
                             item
                         ) ||
-                        !String(item.Commodity || "").trim() ||
-                        String(item.Commodity).length > 100 ||
+                        ![
+                            "Casting",
+                            "Electrical",
+                            "Fasteners",
+                            "Sheet Metal"
+                        ].includes(item.Commodity) ||
                         !item.Ownership
                     )
                 ) {
@@ -850,14 +870,15 @@ sap.ui.define([
             });
 
             return {
-                Mail: this.loginEmail,
-                QprNumber: row.QprNumber,
-                InvoiceNo: row.InvoiceNo,
-                SalesClaim: row.SalesClaim,
-                Decision: decision,
-                Remarks: remarks,
-                Items: items
-            };
+    Mail: this.loginEmail,
+    QprNumber: row.QprNumber,
+    InvoiceNo: row.InvoiceNo,
+    SalesClaim: row.SalesClaim,
+    Stage: STAGE,
+    Decision: decision,
+    Remarks: remarks,
+    Items: items
+};
         },
 
         // =============================================
@@ -915,59 +936,80 @@ sap.ui.define([
         },
 
         // =============================================
-        // PROCESS MANUFACTURING QUALITY APPROVAL
-        // =============================================
+// PROCESS MANUFACTURING QUALITY APPROVAL
+// COMMON APPROVAL ACTION - STAGE 03
+// =============================================
 
-        _process: async function (decision) {
+_process: async function (decision) {
 
-            const view = this.getView();
+    const view = this.getView();
 
-            if (view.getBusy()) {
-                return;
-            }
+    if (view.getBusy()) {
+        return;
+    }
 
-            view.setBusy(true);
+    view.setBusy(true);
 
-            try {
+    try {
 
-                const payload = this._payload(decision);
+        const payload = this._payload(decision);
 
-                const result = await this._action(
-                    "processManufacturingQuality",
-                    payload
-                );
+        console.log(
+            "Approver 2 Approval Payload:",
+            payload
+        );
 
-                if (result?.success !== true) {
+        // Common approval action
 
-                    throw new Error(
-                        result?.message || "Processing failed"
-                    );
+        const result = await this._action(
+            "processQPRApproval",
+            payload
+        );
+
+        console.log(
+            "Approver 2 Approval Response:",
+            result
+        );
+
+        if (result?.success !== true) {
+
+            throw new Error(
+                result?.message || "Processing failed"
+            );
+
+        }
+
+        this.resetScreen();
+
+        MessageBox.success(
+            result.message || "QPR processed",
+            {
+                onClose: () => {
+
+                    this._loadRoleData();
 
                 }
-
-                this.resetScreen();
-
-                MessageBox.success(
-                    result.message || "QPR processed",
-                    {
-                        onClose: () => {
-
-                            this._loadRoleData();
-
-                        }
-                    }
-                );
-
-            } catch (error) {
-
-                MessageBox.error(error.message);
-
-            } finally {
-
-                view.setBusy(false);
-
             }
-        },
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Manufacturing Quality Processing Error:",
+            error
+        );
+
+        MessageBox.error(
+            error.message || "Unable to process QPR"
+        );
+
+    } finally {
+
+        view.setBusy(false);
+
+    }
+
+},
 
         // =============================================
         // ODATA V4 MEDIA URL

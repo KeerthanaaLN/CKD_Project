@@ -533,79 +533,51 @@
                                         />
                                     </Select>
                                     <VBox>
-
-    <!-- Upload Images and Video -->
-
-    <unified:FileUploader
-        buttonOnly="true"
-        buttonText="Upload Image / Video"
-        multiple="true"
-        uploadOnChange="false"
-        sameFilenameAllowed="true"
-        fileType="jpg,jpeg,png,webp,mp4,webm"
-        enabled="{ckdModel>/ui/headerFieldsEnabled}"
-        change=".onMediaUpload"
-    />
-
-    <!-- Row Specific Image Preview -->
-
-    <HBox
-        alignItems="Center"
-        class="sapUiTinyMarginTop"
-    >
-
-        <Image
-            src="{path: 'ckdModel>Images', formatter: '.getFirstImage'}"
-            width="60px"
-            height="60px"
-            decorative="false"
-            densityAware="false"
-            press=".onImagePreviewAll"
-            visible="{= ${ckdModel>Images}.length > 0 }"
-            class="imgThumb"
-        />
-
-        <Button
-            text="{path: 'ckdModel>Images', formatter: '.getRemainingCount'}"
-            visible="{= ${ckdModel>Images}.length > 1 }"
-            type="Transparent"
-            press=".onImagePreviewAll"
-            tooltip="View All Images"
-        />
-
-    </HBox>
-
-    <!-- Row Specific Video Preview -->
-
-    <HBox
-        visible="{= !!${ckdModel>Video/src} }"
-        alignItems="Center"
-        class="sapUiTinyMarginTop"
-    >
-
-        <Button
-            icon="sap-icon://media-play"
-            type="Transparent"
-            tooltip="Preview Video"
-            press=".onVideoPreview"
-        />
-
-        <Text
-            text="{ckdModel>Video/fileName}"
-            wrapping="true"
-            width="120px"
-        />
-
-        <Button
-            icon="sap-icon://delete"
-            type="Transparent"
-            tooltip="Remove Video"
-            press=".onRemoveVideo"
-        />
-
-    </HBox>
-
-</VBox>
+                                        <unified:FileUploader
+                                            buttonOnly="true"
+                                            buttonText="Upload Image / Video"
+                                            multiple="true"
+                                            fileType="jpg,jpeg,png,mp4,webm,mov,avi"
+                                            change="onMediaUpload"
+                                        />
+                                        <HBox
+                                            alignItems="Center"
+                                            class="sapUiTinyMarginTop"
+                                        >
+                                            <!--  First Image  -->
+                                            <Image
+                                                src="{path: 'ckdModel>Images', formatter: '.getFirstImage'}"
+                                                width="60px"
+                                                height="60px"
+                                                press="onImagePreviewAll"
+                                                decorative="false"
+                                                visible="{= ${ckdModel>Images}.length > 0 }"
+                                                class="imgThumb"
+                                            />
+                                            <Text
+                                                text="{path: 'ckdModel>Images', formatter: '.getRemainingCount'}"
+                                                visible="{= ${ckdModel>Images}.length > 1 }"
+                                                class="imageCountText"
+                                            />
+                                        </HBox>
+                                        <!--  Video uploaded in the same Images column  -->
+                                        <HBox
+                                            visible="{= !!${ckdModel>Video/src} }"
+                                            alignItems="Center"
+                                            class="sapUiTinyMarginTop"
+                                        >
+                                            <Button
+                                                icon="sap-icon://media-play"
+                                                type="Transparent"
+                                                tooltip="Preview Video"
+                                                press="onVideoPreview"
+                                            />
+                                            <Text
+                                                text="{ckdModel>Video/fileName}"
+                                                class="sapUiTinyMarginBegin"
+                                            />
+                                        </HBox>
+                                    </VBox>
                                     <!--  6. UOM dropdown  -->
                                     <Input
                                         value="{ckdModel>Uom}"

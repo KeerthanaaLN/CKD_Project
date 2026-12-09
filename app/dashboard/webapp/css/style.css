@@ -1,1 +1,10 @@
-/* Enter your custom styles here */
+.pendingTile .sapMGTHeader,
+.pendingTile .sapMNCValue,
+.pendingTile .sapUiIcon { color: rgb(255, 136, 0) !important; }
+.completedTile .sapMGTHeader,
+.completedTile .sapMNCValue,
+.completedTile .sapUiIcon { color: rgb(0, 182, 24) !important; }
+.qprRowApproved td { background: #dff5df !important; }
+.qprRowRejected td { background: #ffe3e3 !important; }
+.appHeaderTitle { font-size: 1.5rem !important; font-weight: 600; }
+.logoGap { margin-left: 4px; }

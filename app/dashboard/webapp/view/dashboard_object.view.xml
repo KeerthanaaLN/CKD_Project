@@ -1,0 +1,426 @@
+<mvc:View xmlns:chart="sap.fe.macros.chart" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core" controllerName="ns.dashboard.controller.dashboard_object">
+<Page showNavButton="false">
+<customHeader>
+<Toolbar>
+<Button icon="sap-icon://nav-back" press="onNavBack"/>
+<ToolbarSeparator/>
+<Title text="QPR Details" level="H2"/>
+<ToolbarSpacer/>
+</Toolbar>
+</customHeader>
+<VBox width="94%">
+<Panel class="sapUiResponsiveMargin" backgroundDesign="Solid">
+<content>
+<Table id="qprTable" items="{itemModel>/}" growing="true" alternateRowColors="true">
+<columns>
+<Column width="6rem">
+<Text text="Country"/>
+</Column>
+<Column width="8rem">
+<Text text="Country Code"/>
+</Column>
+<!--  <Column width="10rem">
+                                <Text text="Quality Remarks" />
+                            </Column>  -->
+<Column width="6rem">
+<Text text="Plant"/>
+</Column>
+<Column width="8rem">
+<Text text="Sales Claim"/>
+</Column>
+<Column width="8rem">
+<Text text="Sales Claim (New)"/>
+</Column>
+<Column width="8rem">
+<Text text="Assembler ID"/>
+</Column>
+<Column width="8rem">
+<Text text="Assembler Name"/>
+</Column>
+<Column width="8rem">
+<Text text="Request Raised By"/>
+</Column>
+<Column width="9rem">
+<Text text="Request Raise Date"/>
+</Column>
+<Column width="14rem">
+<Text text="QPR Number"/>
+</Column>
+<Column width="8rem">
+<Text text="Repl/Rework"/>
+</Column>
+<Column width="8rem">
+<Text text="Unit Cost in INR"/>
+</Column>
+<Column width="8rem">
+<Text text="Currency"/>
+</Column>
+<Column width="8rem">
+<Text text="Unit Cost by SD"/>
+</Column>
+<Column width="8rem">
+<Text text="Currency by SD"/>
+</Column>
+<Column width="8rem">
+<Text text="Material Cost - RE"/>
+</Column>
+<Column width="8rem">
+<Text text="Material Cost - Assembler"/>
+</Column>
+<!--  <Column width="8rem">
+                                <Text text="Approval Flag" />
+                            </Column>  -->
+<Column width="8rem">
+<Text text="Defect Type"/>
+</Column>
+<Column width="10rem">
+<Text text="Model Family"/>
+</Column>
+<Column width="7rem">
+<Text text="Image"/>
+</Column>
+<Column width="8rem">
+<Text text="Weight/EA"/>
+</Column>
+<Column width="8rem">
+<Text text="Total Weight"/>
+</Column>
+<!--  <Column width="8rem">
+                                <Text text="Dimension Box" />
+                            </Column>  -->
+<Column width="10rem">
+<Text text="Model Group"/>
+</Column>
+<!--  <Column width="10rem">
+                                <Text text="Partial Approval" />
+                            </Column>  -->
+<Column width="8rem">
+<Text text="AWB Number"/>
+</Column>
+<Column width="8rem">
+<Text text="Case Number"/>
+</Column>
+<Column width="8rem">
+<Text text="Ownership"/>
+</Column>
+<Column width="8rem">
+<Text text="Ownership Name"/>
+</Column>
+<Column width="10rem">
+<Text text="Dispatch Date"/>
+</Column>
+<Column width="8rem">
+<Text text="HU Number"/>
+</Column>
+<Column width="8rem">
+<Text text="Part Number"/>
+</Column>
+<Column width="18rem">
+<Text text="Model Description"/>
+</Column>
+<!--  <Column width="10rem">
+                                <Text text="Mode of Transport" />
+                            </Column>  -->
+<Column width="8rem">
+<Text text="Claim Qty"/>
+</Column>
+<!--  <Column width="10rem">
+                                <Text text="Material Cost - RE" />
+                            </Column>
+
+                            <Column width="10rem">
+                                <Text text="Material Cost - Assembler" />
+                            </Column>  -->
+<Column width="8rem">
+<Text text="Approved Qty"/>
+</Column>
+<!--  <Column width="10rem">
+                                <Text text="Freight Cost - RE" />
+                            </Column>
+
+                            <Column width="10rem">
+                                <Text text="Freight Cost - Assemebler" />
+                            </Column>  -->
+<!--  <Column width="8rem">
+                                <Text text="Current Step" />
+                            </Column>  -->
+<Column width="8rem">
+<Text text="Case Number - Quantity"/>
+</Column>
+<Column width="8rem">
+<Text text="Dispatch Qty"/>
+</Column>
+<Column width="9rem">
+<Text text="Acknowledged Qty"/>
+</Column>
+<!--  <Column width="10rem">
+                                <Text text="Overall Status" />
+                            </Column>  -->
+<Column width="8rem">
+<Text text="Part Condition"/>
+</Column>
+<Column width="10rem">
+<Text text="Packaging Condition"/>
+</Column>
+<Column width="10rem">
+<Text text="Nature of Defect"/>
+</Column>
+<!--  <Column width="12rem">
+                                <Text text="Remarks" />
+                            </Column>  -->
+<Column width="7rem">
+<Text text="Invoice No"/>
+</Column>
+<Column width="7rem">
+<Text text="Invoice No (New)"/>
+</Column>
+<Column width="10rem">
+<Text text="Container Receipt Date"/>
+</Column>
+<Column width="7rem">
+<Text text="Unpack Date"/>
+</Column>
+<!--  <Column width="12rem">
+                                <Text text="Assembler Name" />
+                            </Column>  -->
+<Column width="10rem">
+<Text text="Department"/>
+</Column>
+<Column width="9rem">
+<Text text="Dispatch Plant"/>
+</Column>
+<Column width="9rem">
+<Text text="Commodity"/>
+</Column>
+<Column width="5rem">
+<Text text="UOM"/>
+</Column>
+<!--  <Column width="9rem">
+                                <Text text="OverAll Status" />
+                            </Column>  -->
+<Column width="9rem">
+<Text text="QPR Acceptance Remarks"/>
+</Column>
+<Column width="12rem">
+<Text text="QPR Acceptance CKD Assembler Quality"/>
+</Column>
+<Column width="9rem">
+<Text text="Approved Date"/>
+</Column>
+<Column width="9rem">
+<Text text="Manufacturing Remarks"/>
+</Column>
+<Column width="9rem">
+<Text text="Manufacturing Quality"/>
+</Column>
+<Column width="9rem">
+<Text text="Approved Date"/>
+</Column>
+<Column width="9rem">
+<Text text="CKD Quality Remarks"/>
+</Column>
+<Column width="9rem">
+<Text text="CKD Quality"/>
+</Column>
+<Column width="9rem">
+<Text text="Approved Date"/>
+</Column>
+<Column width="7rem">
+<Text text="ProjectTeam Remarks"/>
+</Column>
+<Column width="9rem">
+<Text text="Project Team - Parts Details"/>
+</Column>
+<Column width="9rem">
+<Text text="Approved Date"/>
+</Column>
+<Column width="9rem">
+<Text text="FinanceTeam Remarks"/>
+</Column>
+<Column width="9rem">
+<Text text="Finance INR Pricing"/>
+</Column>
+<Column width="9rem">
+<Text text="Approved Date"/>
+</Column>
+<Column width="9rem">
+<Text text="SparesTeam Remarks"/>
+</Column>
+<Column width="9rem">
+<Text text="Spares Country Pricing"/>
+</Column>
+<Column width="9rem">
+<Text text="Approved Date"/>
+</Column>
+<Column width="11rem">
+<Text text="ProjectTeamShipment Remarks"/>
+</Column>
+<Column width="11rem">
+<Text text="Project Team - Shipment Packing"/>
+</Column>
+<Column width="9rem">
+<Text text="Approved Date"/>
+</Column>
+<Column width="9rem">
+<Text text="DCDTransport Remarks"/>
+</Column>
+<Column width="9rem">
+<Text text="DCD Transport Cost"/>
+</Column>
+<Column width="9rem">
+<Text text="Approved Date"/>
+</Column>
+<Column width="9rem">
+<Text text="QualityHead Remarks"/>
+</Column>
+<Column width="12rem">
+<Text text="QPR Approval Manufacturing Quality Head"/>
+</Column>
+<Column width="9rem">
+<Text text="Approved Date"/>
+</Column>
+<Column width="9rem">
+<Text text="DCDShipment Remarks"/>
+</Column>
+<Column width="9rem">
+<Text text="DCD Shipment Invoicing"/>
+</Column>
+<Column width="9rem">
+<Text text="Approved Date"/>
+</Column>
+<Column width="12rem">
+<Text text="ReceiptAcknowledgetment Remarks"/>
+</Column>
+<Column width="12rem">
+<Text text="Assembler Receipt Acknowledgetment"/>
+</Column>
+<Column width="9rem">
+<Text text="Approved Date"/>
+</Column>
+</columns>
+<items>
+<ColumnListItem class="{ path:'itemModel>ApprovalFlag', formatter:'.getRowClass' }">
+<cells>
+<Text text="{itemModel>Country}"/>
+<Text text="{itemModel>CountryCode}"/>
+<Text text="{itemModel>Plant}"/>
+<Text text="{itemModel>SalesClaim}"/>
+<Text text="{itemModel>SalesClaimNew}"/>
+<Text text="{itemModel>AssemblerId}"/>
+<Text text="{itemModel>AssemblerName}"/>
+<Text text="{itemModel>CreatedBy}"/>
+<Text text="{ path:'itemModel>ReqRaiseDate', formatter:'.formatDate' }"/>
+<Text text="{itemModel>QprNumber}"/>
+<Text text="{itemModel>ReplRework}"/>
+<Text text="{itemModel>UnitCost}"/>
+<Text text="{itemModel>Currency}"/>
+<Text text="{itemModel>UnitCostSd}"/>
+<Text text="{itemModel>CurrencySd}"/>
+<Text text="{itemModel>TotalMatCostRe}"/>
+<Text text="{itemModel>TotalMatCostAs}"/>
+<!--  <Text text="{itemModel>ApprovalFlag}"/>  -->
+<Text text="{itemModel>DefectType}"/>
+<Text text="{itemModel>ModelFamily}"/>
+<VBox class="sapUiTinyMarginBegin">
+<!--  Busy indicator while media is loading  -->
+<BusyIndicator visible="{ path: 'itemModel>MediaLoading' }" size="0.75rem"/>
+<!--  Image and video preview after loading  -->
+<VBox visible="{ path: 'itemModel>MediaLoading', formatter: '.isMediaLoaded' }">
+<HBox alignItems="Center">
+<Image src="{ path: 'itemModel>Images', formatter: '.getFirstImage' }" visible="{ path: 'itemModel>Images', formatter: '.hasImage' }" width="40px" height="40px" decorative="false" press=".onImagePreviewAll"/>
+<core:Icon src="sap-icon://play" size="2rem" color="#0070f2" tooltip="Click to preview video" visible="{ path: 'itemModel>Images', formatter: '.isVideoOnly' }" press=".onImagePreviewAll"/>
+<Text text="{ path: 'itemModel>Images', formatter: '.getRemainingCount' }" class="sapUiTinyMarginBegin"/>
+</HBox>
+<HBox alignItems="Center">
+<core:Icon src="sap-icon://video" visible="{ path: 'itemModel>Images', formatter: '.hasVideo' }" color="#0070f2" size="1rem" press=".onImagePreviewAll"/>
+<Link text="{ path: 'itemModel>Images', formatter: '.getVideoCount' }" press=".onImagePreviewAll" class="sapUiTinyMarginBegin"/>
+</HBox>
+</VBox>
+</VBox>
+<Text text="{itemModel>WeightEa}"/>
+<Text text="{itemModel>TotalWeight}"/>
+<!--  <Text text="{itemModel>DimensBox}" />  -->
+<Text text="{itemModel>ModelGroup}"/>
+<!--  <Text text="{itemModel>PartialApproval}"/>  -->
+<Text text="{itemModel>AwbNumber}"/>
+<Text text="{itemModel>CaseNumber}"/>
+<Text text="{itemModel>Ownership}"/>
+<Text text="{itemModel>OwnershipName}"/>
+<Text text="{ path:'itemModel>DispatchDate', formatter:'.formatDate' }"/>
+<Text text="{itemModel>HuNumber}"/>
+<Text text="{itemModel>ModelCode}"/>
+<Text text="{itemModel>ModelDesc}"/>
+<!--  <Text text="{itemModel>ModeOfTrnsprt}" />  -->
+<Text text="{itemModel>ClaimQty}"/>
+<!--  <Text text="{itemModel>TotalMatCostRe}" />
+                                    <Text text="{itemModel>TotalMatCostAs}" />  -->
+<Text text="{itemModel>ApprvdQty}"/>
+<!--  <Text text="{itemModel>TotalFrtCostRe}" />
+                                    <Text text="{itemModel>TotalFrtCostAs}" />
+                                    <Text text="{itemModel>CurrentStep}"/>  -->
+<Text text="{itemModel>UpdCaseNumber}"/>
+<Text text="{itemModel>DispatchQty}"/>
+<Text text="{itemModel>AcknldgQty}"/>
+<!--  <Text text="{itemModel>OverallStat}"/>  -->
+<Text text="{itemModel>PartCond}"/>
+<Text text="{itemModel>PackagingCond}"/>
+<Text text="{itemModel>NatureDefect}"/>
+<!--  <Text text="{itemModel>Remarks}"/>  -->
+<Text text="{itemModel>InvoiceNo}"/>
+<Text text="{itemModel>InvoiceNew}"/>
+<Text text="{ path:'itemModel>ContRecptDate', formatter:'.formatDate' }"/>
+<Text text="{ path:'itemModel>UnpackDate', formatter:'.formatDate' }"/>
+<!--  <Text text="{itemModel>AssemblerName}" />  -->
+<Text text="{itemModel>Department}"/>
+<Text text="{itemModel>DispatchPlant}"/>
+<Text text="{itemModel>Commodity}"/>
+<Text text="{itemModel>Uom}"/>
+<!--  <Text text="{itemModel>CreatedBy}" />  -->
+<!--  <Text text="{itemModel>OverallStat}" />  -->
+<Text text="{itemModel>QprAcceptRem}"/>
+<Text text="{itemModel>Approval1}"/>
+<Text text="{ path:'itemModel>DateApproved1', formatter:'.formatDate' }"/>
+<Text text="{itemModel>QualityRemarks}"/>
+<Text text="{itemModel>Approval2}"/>
+<Text text="{ path:'itemModel>DateApproved2', formatter:'.formatDate' }"/>
+<Text text="{itemModel>CkdQualityRem}"/>
+<Text text="{itemModel>Approval3}"/>
+<Text text="{ path:'itemModel>DateApproved3', formatter:'.formatDate' }"/>
+<Text text="{itemModel>ProjectComments}"/>
+<Text text="{itemModel>Approval4}"/>
+<Text text="{ path:'itemModel>DateApproved4', formatter:'.formatDate' }"/>
+<Text text="{itemModel>FinanceRem}"/>
+<Text text="{itemModel>FinUpdBy}"/>
+<Text text="{ path:'itemModel>FinUpdDate', formatter:'.formatDate' }"/>
+<Text text="{itemModel>SparesRem}"/>
+<Text text="{itemModel>SparesUpdBy}"/>
+<Text text="{ path:'itemModel>SparesUpdDt', formatter:'.formatDate' }"/>
+<Text text="{itemModel>ProjectPartsRem}"/>
+<Text text="{itemModel>ProjectPartsUpdBy}"/>
+<Text text="{ path:'itemModel>ProjectPartsUpdDt', formatter:'.formatDate' }"/>
+<Text text="{itemModel>LogisticsCostingRemarks}"/>
+<Text text="{itemModel>LogCostUpdBy}"/>
+<Text text="{ path:'itemModel>LogCostUpdDt', formatter:'.formatDate' }"/>
+<Text text="{itemModel>QualityHeadRemarks}"/>
+<Text text="{itemModel>Approval5}"/>
+<Text text="{ path:'itemModel>DateApproved5', formatter:'.formatDate' }"/>
+<Text text="{itemModel>DcdShipmentRem}"/>
+<Text text="{itemModel>DcdShipmentUpdBy}"/>
+<Text text="{ path:'itemModel>DcdShipUpdDt', formatter:'.formatDate' }"/>
+<Text text="{itemModel>AcknowledgedRem}"/>
+<Text text="{itemModel>AcknowledgedBy}"/>
+<Text text="{ path:'itemModel>AcknowledgedDt', formatter:'.formatDate' }"/>
+</cells>
+</ColumnListItem>
+</items>
+</Table>
+</content>
+</Panel>
+</VBox>
+</Page>
+<Dialog id="DashBoardImagePreviewDialog" title="Uploaded Images" contentWidth="600px" contentHeight="400px" resizable="true" draggable="true">
+<endButton>
+<Button text="Close" press=".onClosePreview"/>
+</endButton>
+</Dialog>
+</mvc:View>

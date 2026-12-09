@@ -40,11 +40,25 @@ service CKDQPRService {
     entity QPRDocumentDraftSet
         as projection on db.QPRDocumentDraft;
 
-    // entity RoleSpecificAssignmentSet
-    //     as projection on db.RoleSpecificAssignment;
-
     entity CaseDimensionSet
         as projection on db.CaseDimension;
+
+
+    // =============================================
+    // WORKFLOW ENTITY PROJECTIONS
+    // =============================================
+
+    @readonly
+    entity QPRStageMasterSet
+        as projection on db.QPRStageMaster;
+
+    @readonly
+    entity QPRStageApproverMappingSet
+        as projection on db.QPRStageApproverMapping;
+
+    @readonly
+    entity QPRWorkflowTaskSet
+        as projection on db.QPRWorkflowTask;
 
 
     // =============================================
@@ -53,7 +67,7 @@ service CKDQPRService {
 
     type DraftResponse {
 
-        exist     : Boolean;
+        exist      : Boolean;
         HeaderData : LargeString;
         ItemData   : LargeString;
         ModifiedAt : Timestamp;
@@ -108,13 +122,13 @@ service CKDQPRService {
 
     type ClaimQuantityResponse {
 
-        ModelFamily : String(40);
-        ModelCode   : String(40);
-        CaseNumber  : String(20);
+        ModelFamily  : String(40);
+        ModelCode    : String(40);
+        CaseNumber   : String(20);
 
-        BilledQty   : Decimal(15,3);
-        ConsumedQty : Decimal(15,3);
-        AvailableQty: Decimal(15,3);
+        BilledQty    : Decimal(15,3);
+        ConsumedQty  : Decimal(15,3);
+        AvailableQty : Decimal(15,3);
 
     }
 
@@ -149,7 +163,7 @@ service CKDQPRService {
 
 
     // =============================================
-    // SUBMIT QPR REQUEST
+    // ASSEMBLER - SUBMIT QPR REQUEST
     // =============================================
 
     action submitQPR(
@@ -163,47 +177,121 @@ service CKDQPRService {
     ) returns SubmitQPRResponse;
 
 
-    @readonly
-entity QPRStageMasterSet
-    as projection on db.QPRStageMaster;
+    // =============================================
+    // COMMON FETCH PENDING QPRS
+    // FOR ALL APPROVERS
+    // =============================================
 
-@readonly
-entity QPRStageApproverMappingSet
-    as projection on db.QPRStageApproverMapping;
+    action getMyPendingQPRs(
 
-@readonly
-entity QPRWorkflowTaskSet
-    as projection on db.QPRWorkflowTask;
+        Mail  : String(241),
+        Stage : String(2)
 
-
-action getMyPendingQPRs(
-
-    Mail  : String(241),
-    Stage : String(2)
-
-) returns many QPRHeaderSet;
+    ) returns many QPRHeaderSet;
 
 
-type QPRDecisionItem {
-    ItemNo     : String(4);
-    DefectType : String(20);
-}
+    // =============================================
+    // COMMON QPR APPROVAL ITEM INPUT
+    // =============================================
 
-type QPRDecisionResponse {
-    success   : Boolean;
-    message   : String(500);
-    QprNumber : String(25);
-    NextStage : String(2);
-}
+    type QPRApprovalItemInput {
 
-action processQPRAcceptance(
-    Mail       : String(241),
-    QprNumber  : String(25),
-    InvoiceNo  : String(10),
-    SalesClaim : String(10),
-    Decision   : String(10),
-    Remarks    : String(100),
-    Items      : many QPRDecisionItem
-) returns QPRDecisionResponse;
+        // Line Item Identification
+
+        ItemNo          : String(4) not null;
+
+        // Approval Decision
+
+        Accepted        : Boolean;
+        DefectType      : String(20);
+
+        // Quantity Details
+
+        ApprvdQty       : Decimal(15,3);
+        DispatchQty     : Decimal(15,3);
+        AcknldgQty      : Decimal(15,3);
+
+        // Manufacturing Quality Details
+
+        Commodity       : String(100);
+        Ownership       : String(30);
+
+        // Cost Details
+
+        UnitCost        : Decimal(16,3);
+        UnitCostSd      : Decimal(16,3);
+
+        // Weight Details
+
+        WeightEa        : Decimal(14,4);
+        TotalWeight     : Decimal(14,4);
+
+        // Logistics and Shipment Details
+
+        AwbNumber       : String(20);
+        InvoiceNew      : String(10);
+        SalesClaimNew   : String(10);
+        UpdCaseNumber   : String(20);
+        DispatchPlant   : String(4);
+        DispatchDate    : DateTime;
+
+        // Project Details
+
+        ProjectComments : String(100);
+
+        // Optional Item Level Remarks
+
+        Remarks         : String(200);
+
+    }
+
+
+    // =============================================
+    // COMMON QPR APPROVAL RESPONSE
+    // =============================================
+
+    type QPRApprovalResponse {
+
+        success       : Boolean;
+        message       : String(500);
+
+        QprNumber     : String(25);
+        InvoiceNo     : String(10);
+        SalesClaim    : String(10);
+
+        CurrentStage  : String(2);
+        NextStage     : String(2);
+
+        ApprovedItems : Integer;
+        RejectedItems : Integer;
+
+        OverallStat   : String(20);
+
+    }
+
+
+    // =============================================
+    // ONE COMMON ACTION FOR ALL APPROVERS
+    // =============================================
+
+    action processQPRApproval(
+
+        Mail       : String(241) not null,
+
+        QprNumber  : String(25) not null,
+
+        InvoiceNo  : String(10) not null,
+
+        SalesClaim : String(10) not null,
+
+        Stage      : String(2) not null,
+
+        Decision   : String(10) not null,
+
+        Remarks    : String(200),
+
+        Items      : many QPRApprovalItemInput
+
+    ) returns QPRApprovalResponse;
 
 }

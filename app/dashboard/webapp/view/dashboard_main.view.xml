@@ -1,6 +1,300 @@
-<mvc:View controllerName="ns.dashboard.controller.dashboard_main"
-    xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <Page id="page" title="{i18n>title}">
-    </Page>
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core" controllerName="ns.dashboard.controller.dashboard_main">
+<Page>
+<customHeader>
+<Toolbar>
+<Image src="https://images.seeklogo.com/logo-png/36/2/royal-enfield-logo-png_seeklogo-361484.png" width="30px"/>
+<Image src="https://www.royalenfield.com/content/dam/royal-enfield/india/logos/logo.svg" width="140px" press="onLogoPress" class="logoGap"/>
+<ToolbarSpacer/>
+<VBox alignItems="Center">
+<Title text="QPR APPLICATION - DASHBOARD" level="H2" class="appHeaderTitle"/>
+<!--  <Text
+                    text="Workflow Management"
+                    class="subTitleText" />  -->
+</VBox>
+<ToolbarSpacer/>
+</Toolbar>
+</customHeader>
+<content>
+<VBox class="sapUiLargeMarginEnd">
+<Panel backgroundDesign="Solid" class="sapUiResponsiveMargin sapUiMediumMarginEnd">
+<VBox class="sapUiSmallMargin">
+<HBox justifyContent="SpaceBetween" alignItems="Center">
+<HBox>
+<GenericTile class="pendingTile sapUiSmallMarginEnd" header="Pending Requests" press="onPendingPress" frameType="OneByHalf">
+<TileContent>
+<NumericContent value="{viewModel>/pendingCount}" icon="sap-icon://pending"/>
+</TileContent>
+</GenericTile>
+<GenericTile class="completedTile" header="Completed Requests" press="onCompletedPress" frameType="OneByHalf">
+<TileContent>
+<NumericContent value="{viewModel>/completedCount}" icon="sap-icon://accept"/>
+</TileContent>
+</GenericTile>
+<GenericTile class="rejectedTile sapUiSmallMarginBegin" header="Rejected Requests" press="onRejectedPress" frameType="OneByHalf">
+<TileContent>
+<NumericContent value="{viewModel>/rejectedCount}" icon="sap-icon://decline"/>
+</TileContent>
+</GenericTile>
+</HBox>
+<VBox alignItems="End">
+<!--  Search Row  -->
+<HBox alignItems="Center">
+<SearchField width="18rem" placeholder="Search by QPR Number or Invoice Number" liveChange="onSearch" search="onSearch"/>
+<SearchField width="15rem" placeholder="Search by Assembler ID" liveChange="onAssemblerSearch" search="onAssemblerSearch" class="sapUiTinyMarginBegin"/>
+</HBox>
+<!--  Date Filter Row  -->
+<HBox alignItems="Center" class="sapUiTinyMarginTop">
+<DatePicker id="fromDate" width="10rem" placeholder="From Date" displayFormat="dd/MM/yyyy"/>
+<DatePicker id="toDate" width="10rem" placeholder="To Date" displayFormat="dd/MM/yyyy" class="sapUiSmallMarginBegin"/>
+<Button text="Filter" type="Emphasized" press="onDateFilter" class="sapUiTinyMarginBegin"/>
+<Button text="Clear" press="onClearDateFilter" class="sapUiTinyMarginBegin"/>
+</HBox>
+<!--  QPR Range Filter Row  -->
+<HBox alignItems="Center" class="sapUiTinyMarginTop">
+<Input id="fromQpr" width="10rem" placeholder="From QPR"/>
+<Input id="toQpr" width="10rem" placeholder="To QPR" class="sapUiSmallMarginBegin"/>
+<Button text="Filter" type="Emphasized" press="onQprRangeFilter" class="sapUiTinyMarginBegin"/>
+<Button text="Clear" press="onClearQprFilter" class="sapUiTinyMarginBegin"/>
+</HBox>
+<!--  Approval Stage and Country Multi-Selection Filters  -->
+<HBox alignItems="Center" class="sapUiTinyMarginTop" wrap="Wrap">
+<MultiComboBox id="approvalStageFilter" width="22rem" placeholder="Select Approval Stage" selectionChange="onAdditionalFilterChange" showSelectAll="true">
+<core:Item key="01" text="1 - Assembler QPR Raise"/>
+<core:Item key="02" text="2 - QPR Acceptance CKD Assembler Quality"/>
+<core:Item key="03" text="3 - Manufacturing Quality"/>
+<core:Item key="04" text="4 - CKD Quality"/>
+<core:Item key="05" text="5 - Project Team - Parts Details"/>
+<core:Item key="06" text="6 - Finance INR Pricing"/>
+<core:Item key="07" text="7 - Spares Country Pricing"/>
+<core:Item key="08" text="8 - Project Team - Shipment Packing"/>
+<core:Item key="09" text="9 - DCD Transport Cost"/>
+<core:Item key="10" text="10 - QPR Approval manufacturing Quality Head"/>
+<core:Item key="11" text="11 - DCD Shipment Invoicing"/>
+<core:Item key="12" text="12 - Assembler Receipt Acknowledgetment"/>
+</MultiComboBox>
+<MultiComboBox id="countryFilter" width="12rem" placeholder="Select Country" items="{countryModel>/countries}" selectionChange="onAdditionalFilterChange" class="sapUiSmallMarginBegin">
+<core:Item key="{countryModel>key}" text="{countryModel>text}"/>
+</MultiComboBox>
+<Button text="Clear Filters" icon="sap-icon://clear-filter" press="onClearAdditionalFilters" class="sapUiSmallMarginBegin"/>
+</HBox>
+</VBox>
+</HBox>
+<Toolbar class="sapUiTinyMarginTop">
+<ToolbarSpacer/>
+</Toolbar>
+<Toolbar class="dashboardTabToolbar">
+<ToolbarSpacer/>
+<Button text="Download Excel" icon="sap-icon://excel-attachment" type="Emphasized" tooltip="Download Excel" press="onExcelDownload" class="downloadExcelButton"/>
+</Toolbar>
+<IconTabBar id="tabBar" expandable="false" selectedKey="Pending" select="onDashboardTabSelect" class="dashboardTabs">
+<items>
+<IconTabFilter key="Pending" text="Pending">
+<ScrollContainer width="100%" horizontal="true" vertical="false" focusable="true">
+<Table id="pendingTable" width="110rem" growing="true" items="{viewModel>/pendingList}">
+<columns>
+<Column width="14rem">
+<Text text="QPR Number"/>
+</Column>
+<Column>
+<Text text="Invoice Number"/>
+</Column>
+<Column>
+<Text text="Assembler ID"/>
+</Column>
+<Column width="12rem">
+<Text text="Assembler Name"/>
+</Column>
+<Column width="14rem">
+<Text text="Request Raised By"/>
+</Column>
+<Column>
+<Text text="Request Raising Date"/>
+</Column>
+<Column>
+<Text text="Mode of Transport"/>
+</Column>
+<Column>
+<Text text="Material Cost - RE"/>
+</Column>
+<Column>
+<Text text="Material Cost - Assembler"/>
+</Column>
+<Column>
+<Text text="Freight Cost - RE"/>
+</Column>
+<Column>
+<Text text="Freight Cost - Assembler"/>
+</Column>
+<Column>
+<Text text="Total Cost - RE"/>
+</Column>
+<Column>
+<Text text="Total Cost - Assembler"/>
+</Column>
+<Column>
+<Text text="Current Step"/>
+</Column>
+</columns>
+<items>
+<ColumnListItem type="Navigation" press="onQPRPress">
+<cells>
+<Link text="{viewModel>QprNumber}" press="onQPRPress"/>
+<Text text="{viewModel>InvoiceNo}"/>
+<Text text="{viewModel>AssemblerId}"/>
+<Text text="{viewModel>AssemblerName}"/>
+<Text text="{viewModel>CreatedBy}"/>
+<Text text="{ path:'viewModel>ReqRaiseDate', formatter:'.formatDate' }"/>
+<Text text="{viewModel>ModeOfTrnsprt}"/>
+<Text text="{viewModel>TotalMatCostRe}"/>
+<Text text="{viewModel>TotalMatCostAs}"/>
+<Text text="{viewModel>TotalFrtCostRe}"/>
+<Text text="{viewModel>TotalFrtCostAs}"/>
+<Text text="{viewModel>TotalCostRe}"/>
+<Text text="{viewModel>TotalCostAs}"/>
+<ObjectStatus text="{viewModel>CurrentStep}" state="Warning"/>
+</cells>
+</ColumnListItem>
+</items>
+</Table>
+</ScrollContainer>
+</IconTabFilter>
+<IconTabFilter key="Completed" text="Completed">
+<ScrollContainer width="100%" horizontal="true" vertical="false" focusable="true">
+<Table id="completedTable" width="110rem" growing="true" growingThreshold="20" growingScrollToLoad="false" items="{viewModel>/completedList}">
+<columns>
+<Column width="14rem">
+<Text text="QPR Number"/>
+</Column>
+<Column>
+<Text text="Invoice Number"/>
+</Column>
+<Column>
+<Text text="Assembler ID"/>
+</Column>
+<Column width="14rem">
+<Text text="Assembler Name"/>
+</Column>
+<Column>
+<Text text="Request Raised By"/>
+</Column>
+<Column>
+<Text text="Request Raising Date"/>
+</Column>
+<Column>
+<Text text="Mode of Transport"/>
+</Column>
+<Column>
+<Text text="Material Cost - RE"/>
+</Column>
+<Column>
+<Text text="Material Cost - Assembler"/>
+</Column>
+<Column>
+<Text text="Freight Cost - RE"/>
+</Column>
+<Column>
+<Text text="Freight Cost - Assembler"/>
+</Column>
+<Column>
+<Text text="Total Cost - RE"/>
+</Column>
+<Column>
+<Text text="Total Cost - Assembler"/>
+</Column>
+</columns>
+<items>
+<ColumnListItem type="Navigation" press="onQPRPress">
+<cells>
+<Link text="{viewModel>QprNumber}" press="onQPRPress"/>
+<Text text="{viewModel>InvoiceNo}"/>
+<Text text="{viewModel>AssemblerId}"/>
+<Text text="{viewModel>AssemblerName}"/>
+<Text text="{viewModel>CreatedBy}"/>
+<Text text="{ path:'viewModel>ReqRaiseDate', formatter:'.formatDate' }"/>
+<Text text="{viewModel>ModeOfTrnsprt}"/>
+<Text text="{viewModel>TotalMatCostRe}"/>
+<Text text="{viewModel>TotalMatCostAs}"/>
+<Text text="{viewModel>TotalFrtCostRe}"/>
+<Text text="{viewModel>TotalFrtCostAs}"/>
+<Text text="{viewModel>TotalCostRe}"/>
+<Text text="{viewModel>TotalCostAs}"/>
+</cells>
+</ColumnListItem>
+</items>
+</Table>
+</ScrollContainer>
+</IconTabFilter>
+<IconTabFilter key="Rejected" text="Rejected">
+<ScrollContainer width="100%" horizontal="true" vertical="false" focusable="true">
+<Table id="rejectedTable" width="110rem" growing="true" growingThreshold="20" growingScrollToLoad="false" items="{viewModel>/rejectedList}">
+<columns>
+<Column width="14rem">
+<Text text="QPR Number"/>
+</Column>
+<Column>
+<Text text="Invoice Number"/>
+</Column>
+<Column>
+<Text text="Assembler ID"/>
+</Column>
+<Column width="12rem">
+<Text text="Assembler Name"/>
+</Column>
+<Column>
+<Text text="Request Raised By"/>
+</Column>
+<Column>
+<Text text="Request Raising Date"/>
+</Column>
+<Column>
+<Text text="Mode of Transport"/>
+</Column>
+<Column>
+<Text text="Material Cost - RE"/>
+</Column>
+<Column>
+<Text text="Material Cost - Assembler"/>
+</Column>
+<Column>
+<Text text="Freight Cost - RE"/>
+</Column>
+<Column>
+<Text text="Freight Cost - Assembler"/>
+</Column>
+<Column>
+<Text text="Total Cost - RE"/>
+</Column>
+<Column>
+<Text text="Total Cost - Assembler"/>
+</Column>
+</columns>
+<items>
+<ColumnListItem type="Navigation" press="onQPRPress">
+<cells>
+<Link text="{viewModel>QprNumber}" press="onQPRPress"/>
+<Text text="{viewModel>InvoiceNo}"/>
+<Text text="{viewModel>AssemblerId}"/>
+<Text text="{viewModel>AssemblerName}"/>
+<Text text="{viewModel>CreatedBy}"/>
+<Text text="{ path:'viewModel>ReqRaiseDate', formatter:'.formatDate' }"/>
+<Text text="{viewModel>ModeOfTrnsprt}"/>
+<Text text="{viewModel>TotalMatCostRe}"/>
+<Text text="{viewModel>TotalMatCostAs}"/>
+<Text text="{viewModel>TotalFrtCostRe}"/>
+<Text text="{viewModel>TotalFrtCostAs}"/>
+<Text text="{viewModel>TotalCostRe}"/>
+<Text text="{viewModel>TotalCostAs}"/>
+</cells>
+</ColumnListItem>
+</items>
+</Table>
+</ScrollContainer>
+</IconTabFilter>
+</items>
+</IconTabBar>
+</VBox>
+</Panel>
+</VBox>
+</content>
+</Page>
 </mvc:View>

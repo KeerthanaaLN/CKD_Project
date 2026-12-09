@@ -722,21 +722,16 @@ sap.ui.define([
 
                 await this._loadImages(oQPR);
 
-                const oTable =
-                    this.byId("lineItemTable1");
-
-                oTable.removeSelections(true);
-
-                oTable.selectAll();
+                this._selectAllLineItems();
 
                 oVM.setProperty(
                     "/approveEnabled",
-                    oTable.getSelectedItems().length > 0
+                    aFinalData.length > 0
                 );
 
                 oVM.setProperty(
                     "/rejectEnabled",
-                    true
+                    aFinalData.length > 0
                 );
 
                 console.table(aFinalData);
@@ -865,19 +860,15 @@ sap.ui.define([
         // TABLE CHECKBOX SELECTION
         // =============================================
 
-        onSelectionChange: function (oEvent) {
+        onSelectionChange: function () {
 
-            const oVM = this._getVM();
+            this._selectAllLineItems();
 
-            const bSelected =
-                oEvent.getSource()
-                    .getSelectedItems().length > 0;
+        },
 
-            oVM.setProperty(
-                "/approveEnabled",
-                oVM.getProperty("/authorized") &&
-                bSelected
-            );
+        onTableUpdateFinished: function () {
+
+            this._selectAllLineItems();
 
         },
 
@@ -885,14 +876,14 @@ sap.ui.define([
         // VALIDATE DEFECT STATUS
         // =============================================
 
-        _validateDefectStatus: function (
-            sAction
-        ) {
+        _validateDefectStatus: function (sAction) {
 
             const oVM = this._getVM();
 
             const aRows =
                 oVM.getProperty("/lineItems") || [];
+
+            // Validate authorization
 
             if (
                 !oVM.getProperty("/authorized") ||
@@ -906,6 +897,8 @@ sap.ui.define([
                 return false;
             }
 
+            // Validate line items
+
             if (!aRows.length) {
 
                 MessageBox.warning(
@@ -915,14 +908,74 @@ sap.ui.define([
                 return false;
             }
 
+            // Validate defect status
+
+            const bInvalidStatus = aRows.some(function (oRow) {
+
+                return !["Accept", "Reject"].includes(
+                    oRow.DefectType
+                );
+
+            });
+
+            if (bInvalidStatus) {
+
+                MessageBox.warning(
+                    "Please select Defect Status for all line items."
+                );
+
+                return false;
+            }
+
+            // Count accepted items
+
+            const iAcceptedCount = aRows.filter(function (oRow) {
+
+                return oRow.DefectType === "Accept";
+
+            }).length;
+
+            // All rejected - Approve not allowed
+
+            if (
+                sAction === "APPROVE" &&
+                iAcceptedCount === 0
+            ) {
+
+                MessageBox.warning(
+                    "All line items have Defect Status as Reject. " +
+                    "You can only reject this QPR. " +
+                    "Please click the Reject button."
+                );
+
+                return false;
+            }
+
+            // Accepted items exist - Reject not allowed
+
+            if (
+                sAction === "REJECT" &&
+                iAcceptedCount > 0
+            ) {
+
+                MessageBox.warning(
+                    "Accepted line items are available. " +
+                    "Please click the Approve button."
+                );
+
+                return false;
+            }
+
+            // Validate remarks
+
             const sRemarks = String(
                 oVM.getProperty("/remarks") || ""
             ).trim();
 
             if (!sRemarks) {
 
-                MessageToast.show(
-                    "Remarks is mandatory."
+                MessageBox.warning(
+                    "Please enter remarks."
                 );
 
                 return false;
@@ -930,95 +983,11 @@ sap.ui.define([
 
             if (sRemarks.length > 100) {
 
-                MessageToast.show(
+                MessageBox.warning(
                     "Remarks must not exceed 100 characters."
                 );
 
                 return false;
-            }
-
-            const bHasInvalidStatus = aRows.some(
-                function (oRow) {
-
-                    return ![
-                        "Accept",
-                        "Reject"
-                    ].includes(oRow.DefectType);
-
-                }
-            );
-
-            if (bHasInvalidStatus) {
-
-                MessageBox.warning(
-                    "Select Defect Status for all line items."
-                );
-
-                return false;
-            }
-
-            if (sAction === "APPROVE") {
-
-                const aSelectedItems =
-                    this.byId("lineItemTable1")
-                        .getSelectedItems();
-
-                if (!aSelectedItems.length) {
-
-                    MessageToast.show(
-                        "Select at least one line item."
-                    );
-
-                    return false;
-                }
-
-                const bHasAccepted = aRows.some(
-                    function (oRow) {
-
-                        return oRow.DefectType === "Accept";
-
-                    }
-                );
-
-                if (!bHasAccepted) {
-
-                    MessageBox.warning(
-                        "All items are rejected. Approval is not allowed."
-                    );
-
-                    return false;
-                }
-
-                const oSelectedKeys = new Set(
-                    aSelectedItems.map(function (oItem) {
-
-                        return oItem
-                            .getBindingContext("viewModel")
-                            .getObject().ItemNo;
-
-                    })
-                );
-
-                const bMismatch = aRows.some(
-                    function (oRow) {
-
-                        return (
-                            oSelectedKeys.has(oRow.ItemNo) !==
-                            (oRow.DefectType === "Accept")
-                        );
-
-                    }
-                );
-
-                if (bMismatch) {
-
-                    MessageBox.warning(
-                        "Select the accepted items and deselect the rejected items."
-                    );
-
-                    return false;
-                }
-
             }
 
             return true;
@@ -1031,28 +1000,7 @@ sap.ui.define([
 
         onApprove: function () {
 
-            if (!this._validateDefectStatus("APPROVE")) {
-                return;
-            }
-
-            MessageBox.confirm(
-                "Approve the selected items and forward the QPR to Manufacturing Quality?",
-                {
-                    title: "Approval Confirmation",
-
-                    onClose: (sAction) => {
-
-                        if (
-                            sAction === MessageBox.Action.OK
-                        ) {
-
-                            this._processDecision("APPROVE");
-
-                        }
-
-                    }
-                }
-            );
+            return this._processDecision("APPROVE");
 
         },
 
@@ -1060,183 +1008,172 @@ sap.ui.define([
         // REJECT
         // =============================================
 
+
         onReject: function () {
 
-            if (!this._validateDefectStatus("REJECT")) {
-                return;
-            }
-
-            MessageBox.warning(
-                "Are you sure you want to reject all line items?",
-                {
-                    title: "Rejection Confirmation",
-
-                    actions: [
-                        MessageBox.Action.OK,
-                        MessageBox.Action.CANCEL
-                    ],
-
-                    onClose: (sAction) => {
-
-                        if (
-                            sAction === MessageBox.Action.OK
-                        ) {
-
-                            this._processDecision("REJECT");
-
-                        }
-
-                    }
-                }
-            );
+            return this._processDecision("REJECT");
 
         },
 
         // =============================================
-        // PROCESS APPROVAL / REJECTION
-        // =============================================
+// PROCESS APPROVAL / REJECTION
+// COMMON APPROVAL ACTION - STAGE 02
+// =============================================
 
-        _processDecision: async function (
-            sDecision
+_processDecision: async function (sDecision) {
+
+    const oView = this.getView();
+
+    const oVM = this._getVM();
+
+    if (
+        oView.getBusy() ||
+        !this._validateDefectStatus(sDecision)
+    ) {
+        return;
+    }
+
+    const oQPR = this._getSelectedQPR();
+
+    const aRows =
+        oVM.getProperty("/lineItems") || [];
+
+    // Prepare stage-specific line items
+
+    const aItems = aRows.map(function (oRow) {
+
+        return {
+
+            ItemNo: oRow.ItemNo,
+
+            DefectType: oRow.DefectType
+
+        };
+
+    });
+
+    // Common approval payload
+
+    const oPayload = {
+
+        Mail: this.loginEmail,
+
+        QprNumber: oQPR.QprNumber,
+
+        InvoiceNo: oQPR.InvoiceNo,
+
+        SalesClaim: oQPR.SalesClaim,
+
+        Stage: STAGE,
+
+        Decision: sDecision,
+
+        Remarks: String(
+            oVM.getProperty("/remarks") || ""
+        ).trim(),
+
+        Items: aItems
+
+    };
+
+    console.log(
+        "Approver 1 Approval Payload:",
+        oPayload
+    );
+
+    let bSuccess = false;
+
+    oView.setBusy(true);
+
+    try {
+
+        // Common action for all approvers
+
+        const oResult = await this._executeAction(
+
+            "processQPRApproval",
+
+            oPayload
+
+        );
+
+        console.log(
+            "Approval Response:",
+            oResult
+        );
+
+        if (
+            !oResult ||
+            oResult.success !== true
         ) {
 
-            const oView = this.getView();
+            throw new Error(
 
-            const oVM = this._getVM();
+                oResult?.message ||
+                "QPR processing failed."
 
-            if (
-                oView.getBusy() ||
-                !this._validateDefectStatus(sDecision)
-            ) {
-                return;
-            }
-
-            const oQPR = this._getSelectedQPR();
-
-            const aRows =
-                oVM.getProperty("/lineItems") || [];
-
-            const aSelectedItems =
-                this.byId("lineItemTable1")
-                    .getSelectedItems();
-
-            const oSelectedKeys = new Set(
-                aSelectedItems.map(function (oItem) {
-
-                    return oItem
-                        .getBindingContext("viewModel")
-                        .getObject().ItemNo;
-
-                })
             );
 
-            const aItems = aRows.map(
-                function (oRow) {
+        }
 
-                    return {
+        bSuccess = true;
 
-                        ItemNo: oRow.ItemNo,
+        // Success message
 
-                        DefectType:
-                            sDecision === "REJECT"
-                                ? "Reject"
-                                : (
-                                    oSelectedKeys.has(oRow.ItemNo)
-                                        ? "Accept"
-                                        : "Reject"
-                                )
+        const sMessage =
 
-                    };
+            sDecision === "APPROVE"
 
-                }
-            );
+                ? "Approval successful for QPR " +
+                    oQPR.QprNumber
 
-            const oPayload = {
+                : "Rejection successful for QPR " +
+                    oQPR.QprNumber;
 
-                Mail: this.loginEmail,
+        MessageToast.show(sMessage, {
 
-                QprNumber: oQPR.QprNumber,
+            duration: 4000,
 
-                InvoiceNo: oQPR.InvoiceNo,
+            width: "auto"
 
-                SalesClaim: oQPR.SalesClaim,
+        });
 
-                Decision: sDecision,
+        // Clear submitted QPR details
 
-                Remarks: String(
-                    oVM.getProperty("/remarks")
-                ).trim(),
+        this.resetScreen();
 
-                Items: aItems
+    } catch (oError) {
 
-            };
+        console.error(
 
-            console.log(
-                "Approval Payload:",
-                oPayload
-            );
+            "QPR Processing Error:",
 
-            oView.setBusy(true);
+            oError
 
-            try {
+        );
 
-                const oResult =
-                    await this._executeAction(
-                        "processQPRAcceptance",
-                        oPayload
-                    );
+        MessageBox.error(
 
-                if (
-                    !oResult ||
-                    oResult.success !== true
-                ) {
+            oError.message ||
+            "Unable to process QPR."
 
-                    throw new Error(
-                        oResult?.message ||
-                        "QPR processing failed."
-                    );
+        );
 
-                }
+    } finally {
 
-                this.resetScreen();
+        oView.setBusy(false);
 
-                MessageBox.success(
-                    oResult.message ||
-                    (
-                        sDecision === "APPROVE"
-                            ? "QPR approved successfully."
-                            : "QPR rejected successfully."
-                    ),
-                    {
-                        title: "Success",
+    }
 
-                        onClose: () => {
+    // Refresh pending QPRs after successful submission
 
-                            this._loadRoleData();
+    if (bSuccess) {
 
-                        }
-                    }
-                );
+        await this._loadRoleData();
 
-            } catch (oError) {
+    }
 
-                console.error(
-                    "QPR Processing Error:",
-                    oError
-                );
-
-                MessageBox.error(
-                    oError.message ||
-                    "Unable to process QPR."
-                );
-
-            } finally {
-
-                oView.setBusy(false);
-
-            }
-        },
-
+},
         // =============================================
         // IMAGE FORMATTERS
         // =============================================
@@ -1709,7 +1646,29 @@ sap.ui.define([
                     this
                 );
 
-        }
+        },
+        _selectAllLineItems: function () {
+
+            const oTable = this.byId("lineItemTable1");
+
+            if (!oTable) {
+                return;
+            }
+
+            oTable.getItems().forEach(function (oItem) {
+
+                if (!oItem.getSelected()) {
+
+                    oTable.setSelectedItem(
+                        oItem,
+                        true
+                    );
+
+                }
+
+            });
+
+        },
 
     });
 

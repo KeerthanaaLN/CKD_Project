@@ -131,17 +131,18 @@
                             width="100%"
                         >
                             <Table
-                                id="lineItemTable1"
-                                class="lockedSelection"
-                                width="1600px"
-                                inset="false"
-                                items="{viewModel>/lineItems}"
-                                mode="MultiSelect"
-                                selectionChange=".onSelectionChange"
-                                alternateRowColors="true"
-                                growing="true"
-                                growingThreshold="15"
-                            >
+    id="lineItemTable1"
+    class="lockedSelection"
+    width="1600px"
+    inset="false"
+    items="{viewModel>/lineItems}"
+    mode="MultiSelect"
+    selectionChange=".onSelectionChange"
+    updateFinished=".onTableUpdateFinished"
+    alternateRowColors="true"
+    growing="false"
+    includeItemInSelection="false"
+>
                                 <columns>
                                     <Column width="8rem">
                                         <Text text="Model Family" />
@@ -226,7 +227,7 @@
                                     </Column>
                                 </columns>
                                 <items>
-                                    <ColumnListItem>
+                                    <ColumnListItem selected="true">
                                         <cells>
                                             <Text
                                                 text="{viewModel>ModelFamily}"

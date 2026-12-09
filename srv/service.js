@@ -331,6 +331,114 @@ export default cds.service.impl(function () {
         }
     );
 
+
+    // Common approval workflow: stage-specific validation, shared persistence.
+    const approvalConfig = {
+        "02": { role: "QPR Acceptance CKD Assembler Quality", user: "Approval1", date: "DateApproved1", remarks: "QprAcceptRem", fields: ["ItemNo", "DefectType"] },
+        "03": { role: "Manufacturing Quality", user: "Approval2", date: "DateApproved2", remarks: "QualityRemarks", fields: ["ItemNo", "Accepted", "ApprvdQty", "Commodity", "Ownership"] }
+    };
+
+    this.on("processQPRApproval", async function (req) {
+        const { Mail, QprNumber, InvoiceNo, SalesClaim, Stage, Decision, Remarks, Items } = req.data;
+        const tx = cds.tx(req);
+        const now = new Date().toISOString();
+        const remarks = String(Remarks || "").trim();
+        if (!Mail || !QprNumber || !InvoiceNo || !SalesClaim || !Stage)
+            return req.reject(400, "Email, QPR details and stage are mandatory.");
+        if (!["APPROVE", "REJECT"].includes(Decision))
+            return req.reject(400, "Invalid approval decision.");
+        if (!remarks || remarks.length > 100)
+            return req.reject(400, "Remarks are mandatory and must not exceed 100 characters.");
+        if (!Array.isArray(Items) || !Items.length)
+            return req.reject(400, "No line items received.");
+        const config = approvalConfig[Stage];
+        if (!config) return req.reject(501, "Business logic is not configured for Stage " + Stage);
+        const key = { QprNumber, InvoiceNo, SalesClaim };
+        const header = await tx.run(SELECT.one.from(QPRHeader).where(key).forUpdate());
+        if (!header) return req.reject(404, "QPR Header not found.");
+        if (header.CurrentStep !== Stage || header.OverallStat !== "PENDING")
+            return req.reject(409, "QPR is no longer pending at this stage.");
+        const stage = await tx.run(SELECT.one.from(QPRStageMaster).where({ Stage, Active: true }));
+        if (!stage || stage.RoleName !== config.role)
+            return req.reject(400, "Workflow role configuration mismatch.");
+        const role = await tx.run(SELECT.one.from(RoleAssignment).where({ MailAddress: Mail, NewRole: config.role }));
+        if (!role) return req.reject(403, "User is not authorized for " + config.role);
+        const mapping = await tx.run(SELECT.one.from(QPRStageApproverMapping).where({ AssemblerId: header.AssemblerId, Stage, ApproverMail: Mail, Active: true }));
+        if (!mapping) return req.reject(403, "You are not assigned to this assembler.");
+        const task = await tx.run(SELECT.one.from(QPRWorkflowTask).where({ ...key, Stage, ApproverMail: Mail, TaskStatus: "PENDING" }));
+        if (!task) return req.reject(403, "No pending workflow task assigned to you.");
+        const rows = await tx.run(SELECT.from(QPRApprvHeaderItem).where({ ...key, CurrentStep: Stage, OverallStat: "PENDING" }));
+        if (!rows.length) return req.reject(404, "No pending line items found.");
+        const inputs = new Map();
+        for (const item of Items) {
+            if (!item || !item.ItemNo || inputs.has(item.ItemNo))
+                return req.reject(400, "Invalid or duplicate item number.");
+            for (const field of Object.keys(item)) {
+                if (item[field] != null && !config.fields.includes(field))
+                    return req.reject(400, field + " cannot be modified at Stage " + Stage);
+            }
+            inputs.set(item.ItemNo, item);
+        }
+        if (inputs.size !== rows.length || rows.some(row => !inputs.has(row.ItemNo)))
+            return req.reject(400, "All pending line items must be submitted.");
+        const processed = [];
+        for (const row of rows) {
+            const item = inputs.get(row.ItemNo);
+            let accepted, partial = false;
+            const data = {};
+            if (Stage === "02") {
+                if (!["Accept", "Reject"].includes(item.DefectType))
+                    return req.reject(400, "Select Defect Status for item " + row.ItemNo);
+                accepted = item.DefectType === "Accept";
+                data.DefectType = item.DefectType;
+            } else {
+                if (typeof item.Accepted !== "boolean")
+                    return req.reject(400, "Invalid approval selection for item " + row.ItemNo);
+                accepted = item.Accepted;
+                if (accepted) {
+                    const qty = Number(item.ApprvdQty), claim = Number(row.ClaimQty);
+                    if (!Number.isFinite(qty) || !Number.isFinite(claim) || qty <= 0 || qty > claim || Math.abs(qty * 1000 - Math.round(qty * 1000)) > 0.000001 || (String(row.Uom).toUpperCase() === "NOS" && !Number.isInteger(qty)))
+                        return req.reject(400, "Invalid Approved Quantity for item " + row.ItemNo);
+                    const commodity = String(item.Commodity || "").trim();
+                    if (!commodity || commodity.length > 100)
+                        return req.reject(400, "Select Commodity for item " + row.ItemNo);
+                    if (!["QPR Responsible - RE", "QPR Responsible - Assembler"].includes(item.Ownership))
+                        return req.reject(400, "Select Ownership for item " + row.ItemNo);
+                    Object.assign(data, { ApprvdQty: qty, Commodity: commodity, Ownership: item.Ownership, OwnershipName: item.Ownership === "QPR Responsible - RE" ? "Royal Enfield" : header.AssemblerName || "" });
+                    partial = qty < claim;
+                }
+            }
+            processed.push({ row, accepted, partial, data });
+        }
+        const approved = processed.filter(x => x.accepted).length;
+        const rejected = processed.length - approved;
+        if (Decision === "APPROVE" && !approved) return req.reject(400, "All line items are rejected. Please click Reject.");
+        if (Decision === "REJECT" && approved) return req.reject(400, "Accepted line items are available. Please click Approve.");
+        const final = stage.IsFinal === true;
+        const next = approved && !final ? stage.NextStage : "";
+        if (approved && !final) {
+            if (!next || next === Stage) return req.reject(400, "Invalid next workflow stage.");
+            const nextStage = await tx.run(SELECT.one.from(QPRStageMaster).where({ Stage: next, Active: true }));
+            if (!nextStage) return req.reject(400, "Next workflow stage is not configured.");
+        }
+        const partial = approved > 0 && (rejected > 0 || processed.some(x => x.partial || x.row.PartialApproval));
+        for (const x of processed) {
+            const data = { ...x.data, ApprovalFlag: x.accepted, PartialApproval: Boolean(x.row.PartialApproval || partial), [config.user]: Mail, [config.date]: now, [config.remarks]: remarks, CurrentStep: x.accepted && next ? next : Stage, OverallStat: !x.accepted ? "REJECTED" : final ? "COMPLETED" : "PENDING" };
+            if (!x.accepted) data.ApprvdQty = 0;
+            const count = await tx.run(UPDATE(QPRApprvHeaderItem).set(data).where({ ...key, ItemNo: x.row.ItemNo, CurrentStep: Stage, OverallStat: "PENDING" }));
+            if (count !== 1) return req.reject(409, "Line item already modified: " + x.row.ItemNo);
+        }
+        const overall = !approved ? "REJECTED" : final ? "COMPLETED" : "PENDING";
+        const count = await tx.run(UPDATE(QPRHeader).set({ CurrentStep: next || Stage, OverallStat: overall, Status: !approved ? "R" : final ? "C" : "P" }).where({ ...key, CurrentStep: Stage, OverallStat: "PENDING" }));
+        if (count !== 1) return req.reject(409, "QPR has already been processed.");
+        const taskCount = await tx.run(UPDATE(QPRWorkflowTask).set({ TaskStatus: approved ? "COMPLETED" : "REJECTED", ActionAt: now, ActionBy: Mail, Remarks: remarks }).where({ TaskId: task.TaskId, TaskStatus: "PENDING" }));
+        if (taskCount !== 1) return req.reject(409, "Workflow task already processed.");
+        await tx.run(UPDATE(QPRWorkflowTask).set({ TaskStatus: "CANCELLED", ActionAt: now, ActionBy: Mail, Remarks: "Stage processed by another assigned approver." }).where({ ...key, Stage, TaskStatus: "PENDING" }));
+        if (next) await createWorkflowTask(tx, req, header, next);
+        const message = `QPR ${QprNumber} ${!approved ? "rejected" : final ? "completed" : "approved"} successfully.`;
+        return { success: true, message, ...key, CurrentStage: Stage, NextStage: next, ApprovedItems: approved, RejectedItems: rejected, OverallStat: overall };
+    });
+
     // =============================================
     // SAVE OR UPDATE QPR DRAFT
     // =============================================
@@ -2108,7 +2216,7 @@ export default cds.service.impl(function () {
 
         }
 
-         // =============================================
+        // =============================================
         // ASSIGN QPR TO STAGE 02 APPROVER
         // =============================================
 
@@ -2149,126 +2257,126 @@ export default cds.service.impl(function () {
 
         };
 
-       
+
 
     });
 
     this.on("getMyPendingQPRs", async function (req) {
 
-    const { Mail, Stage } = req.data;
+        const { Mail, Stage } = req.data;
 
-    const tx = cds.tx(req);
+        const tx = cds.tx(req);
 
-    if (!Mail || !Stage) {
+        if (!Mail || !Stage) {
 
-        return req.reject(
-            400,
-            "Email and Stage are required."
-        );
+            return req.reject(
+                400,
+                "Email and Stage are required."
+            );
 
-    }
-
-    const oStage = await tx.run(
-
-        SELECT.one.from(QPRStageMaster).where({
-
-            Stage,
-            Active: true
-
-        })
-
-    );
-
-    if (!oStage) {
-
-        return req.reject(
-            400,
-            "Invalid workflow stage."
-        );
-
-    }
-
-    // Validate approver role
-
-    const oRole = await tx.run(
-
-        SELECT.one.from(RoleAssignment).where({
-
-            MailAddress: Mail,
-            NewRole: oStage.RoleName
-
-        })
-
-    );
-
-    if (!oRole) {
-
-        return req.reject(
-            403,
-            "User is not authorized for this stage."
-        );
-
-    }
-
-    // Fetch assigned pending tasks
-
-    const aTasks = await tx.run(
-
-        SELECT.from(QPRWorkflowTask).where({
-
-            ApproverMail: Mail,
-            Stage: Stage,
-            TaskStatus: "PENDING"
-
-        })
-
-    );
-
-    const aHeaders = [];
-
-    const oProcessed = new Set();
-
-    for (const oTask of aTasks) {
-
-        const sKey = JSON.stringify([
-            oTask.QprNumber,
-            oTask.InvoiceNo,
-            oTask.SalesClaim
-        ]);
-
-        if (oProcessed.has(sKey)) {
-            continue;
         }
 
-        const oHeader = await tx.run(
+        const oStage = await tx.run(
 
-            SELECT.one.from(QPRHeader).where({
+            SELECT.one.from(QPRStageMaster).where({
 
-                QprNumber: oTask.QprNumber,
-
-                InvoiceNo: oTask.InvoiceNo,
-
-                SalesClaim: oTask.SalesClaim,
-
-                CurrentStep: Stage,
-
-                OverallStat: "PENDING"
+                Stage,
+                Active: true
 
             })
 
         );
 
-        if (oHeader) {
+        if (!oStage) {
 
-            aHeaders.push(oHeader);
-
-            oProcessed.add(sKey);
+            return req.reject(
+                400,
+                "Invalid workflow stage."
+            );
 
         }
 
-    }
+        // Validate approver role
 
-    return aHeaders;
+        const oRole = await tx.run(
 
-});
+            SELECT.one.from(RoleAssignment).where({
+
+                MailAddress: Mail,
+                NewRole: oStage.RoleName
+
+            })
+
+        );
+
+        if (!oRole) {
+
+            return req.reject(
+                403,
+                "User is not authorized for this stage."
+            );
+
+        }
+
+        // Fetch assigned pending tasks
+
+        const aTasks = await tx.run(
+
+            SELECT.from(QPRWorkflowTask).where({
+
+                ApproverMail: Mail,
+                Stage: Stage,
+                TaskStatus: "PENDING"
+
+            })
+
+        );
+
+        const aHeaders = [];
+
+        const oProcessed = new Set();
+
+        for (const oTask of aTasks) {
+
+            const sKey = JSON.stringify([
+                oTask.QprNumber,
+                oTask.InvoiceNo,
+                oTask.SalesClaim
+            ]);
+
+            if (oProcessed.has(sKey)) {
+                continue;
+            }
+
+            const oHeader = await tx.run(
+
+                SELECT.one.from(QPRHeader).where({
+
+                    QprNumber: oTask.QprNumber,
+
+                    InvoiceNo: oTask.InvoiceNo,
+
+                    SalesClaim: oTask.SalesClaim,
+
+                    CurrentStep: Stage,
+
+                    OverallStat: "PENDING"
+
+                })
+
+            );
+
+            if (oHeader) {
+
+                aHeaders.push(oHeader);
+
+                oProcessed.add(sKey);
+
+            }
+
+        }
+
+        return aHeaders;
+
+    });
 });

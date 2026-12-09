@@ -43,12 +43,14 @@
     }
   },
   "sap.ui5": {
-    "flexEnabled": true,
+    "flexEnabled": false,
     "dependencies": {
       "minUI5Version": "1.154.0",
       "libs": {
         "sap.m": {},
-        "sap.ui.core": {}
+        "sap.ui.core": {},
+        "sap.ui.layout": {},
+        "sap.ui.export": {}
       }
     },
     "contentDensities": {
@@ -77,7 +79,12 @@
         {
           "uri": "css/style.css"
         }
-      ]
+      ],
+      "js": [
+        {
+            "uri": "thirdparty/xlsx.full.min.js"
+        }
+    ]
     },
     "routing": {
       "config": {
@@ -93,17 +100,24 @@
       },
       "routes": [
         {
-          "name": "Routedashboard_main",
+          "name": "RouteDashboardMain",
           "pattern": ":?query:",
-          "target": [
-            "Targetdashboard_main"
-          ]
+          "target": "Targetdashboard_main"
+        },
+        {
+          "name": "RouteDashboardObject",
+          "pattern": "qpr/{qpr}/{invoice}/{claim}",
+          "target": "DashboardObject"
         }
       ],
       "targets": {
         "Targetdashboard_main": {
           "id": "dashboard_main",
           "name": "dashboard_main"
+        },
+        "DashboardObject": {
+          "id": "dashboard_object",
+          "name": "dashboard_object"
         }
       }
     },

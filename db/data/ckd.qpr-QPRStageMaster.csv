@@ -1,4 +1,6 @@
 Stage,StageName,RoleName,ScreenName,NextStage,IsFinal,Active
-01,Assembler QPR Raise,Assembler,Main,02,false,true
-02,QPR Acceptance,QPR Acceptance CKD Assembler Quality,QprAcceptance,03,false,true
-03,CKD Quality,CKD Quality,CkdQuality,04,false,true
+01,QPR Raise,Assembler,Main,02,false,true
+02,QPR Acceptance CKD Assembler Quality,QPR Acceptance CKD Assembler Quality,Approver1,03,false,true
+03,Manufacturing Quality,Manufacturing Quality,Approver2,04,false,true
+04,CKD Quality,CKD Quality,Approver3,05,false,true
+05,Project Team - Parts Details,Project Team - Parts Details,Approver4,06,false,true
