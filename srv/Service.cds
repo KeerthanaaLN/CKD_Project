@@ -196,54 +196,49 @@ service CKDQPRService {
 
     type QPRApprovalItemInput {
 
-        // Line Item Identification
+    // Line Item Identification
+    ItemNo          : String(4) not null;
 
-        ItemNo          : String(4) not null;
+    // Approval Decision
+    Accepted        : Boolean;
+    DefectType      : String(20);
 
-        // Approval Decision
+    // Quantity Details
+    ApprvdQty       : Decimal(15,3);
+    DispatchQty     : Decimal(15,3);
+    AcknldgQty      : Decimal(15,3);
 
-        Accepted        : Boolean;
-        DefectType      : String(20);
+    // Part Number Details - Approver 4
+    ModelCode       : String(40);
+    ModelDesc       : String(150);
 
-        // Quantity Details
+    // Manufacturing Quality Details
+    Commodity       : String(100);
+    Ownership       : String(30);
 
-        ApprvdQty       : Decimal(15,3);
-        DispatchQty     : Decimal(15,3);
-        AcknldgQty      : Decimal(15,3);
+    // Cost Details
+    UnitCost        : Decimal(16,3);
+    UnitCostSd      : Decimal(16,3);
 
-        // Manufacturing Quality Details
+    // Weight Details
+    WeightEa        : Decimal(14,4);
+    TotalWeight     : Decimal(14,4);
 
-        Commodity       : String(100);
-        Ownership       : String(30);
+    // Logistics and Shipment Details
+    AwbNumber       : String(20);
+    InvoiceNew      : String(10);
+    SalesClaimNew   : String(10);
+    UpdCaseNumber   : String(20);
+    DispatchPlant   : String(4);
+    DispatchDate    : DateTime;
 
-        // Cost Details
+    // Project Details
+    ProjectComments : String(100);
 
-        UnitCost        : Decimal(16,3);
-        UnitCostSd      : Decimal(16,3);
+    // Optional Item Level Remarks
+    Remarks         : String(200);
 
-        // Weight Details
-
-        WeightEa        : Decimal(14,4);
-        TotalWeight     : Decimal(14,4);
-
-        // Logistics and Shipment Details
-
-        AwbNumber       : String(20);
-        InvoiceNew      : String(10);
-        SalesClaimNew   : String(10);
-        UpdCaseNumber   : String(20);
-        DispatchPlant   : String(4);
-        DispatchDate    : DateTime;
-
-        // Project Details
-
-        ProjectComments : String(100);
-
-        // Optional Item Level Remarks
-
-        Remarks         : String(200);
-
-    }
+}
 
 
     // =============================================
@@ -289,6 +284,8 @@ service CKDQPRService {
         Decision   : String(10) not null,
 
         Remarks    : String(200),
+
+        
 
         Items      : many QPRApprovalItemInput
 
