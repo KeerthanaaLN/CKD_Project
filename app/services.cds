@@ -7,4 +7,3 @@ using from './approver/annotations';
 
 using from './dashboard/annotations';
 
-using from './qprstatusupdate/annotations';

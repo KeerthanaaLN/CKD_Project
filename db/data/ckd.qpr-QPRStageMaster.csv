@@ -4,3 +4,9 @@ Stage,StageName,RoleName,ScreenName,NextStage,IsFinal,Active
 03,Manufacturing Quality,Manufacturing Quality,Approver2,04,false,true
 04,CKD Quality,CKD Quality,Approver3,05,false,true
 05,Project Team - Parts Details,Project Team - Parts Details,Approver4,06,false,true
+06,Finance INR Pricing,Finance INR Pricing,Approver5,07,false,true
+07,Spares Country Pricing,Spares Country Pricing,Approver6,08,false,true
+08,Project Team - Shipment Packing,Project Team - Shipment Packing,Approver7,09,false,true
+09,DCD Transport Cost,DCD Transport Cost,Approver8,10,false,true
+10,QPR Approval manufacturing Quality Head,QPR Approval manufacturing Quality Head,Approver9,11,false,true
+11,DCD Shipment Invoicing,DCD Shipment Invoicing,Approver10,,true,true

@@ -237,8 +237,8 @@ export default cds.service.impl(function () {
       remarks: "CkdQualityRem",
       fields: ["ItemNo", "Accepted"],
     },
-    "05": {
-        role: "Project",
+   "05": {
+        role: "Project Team - Parts Details",
         user: "Approval4",
         date: "DateApproved4",
         remarks: "ProjectComments",
@@ -293,6 +293,10 @@ export default cds.service.impl(function () {
     const stage = await tx.run(
       SELECT.one.from(QPRStageMaster).where({ Stage, Active: true }),
     );
+    console.log("Stage 05 role check:", JSON.stringify({
+      dbRole: stage?.RoleName,
+      configRole: config.role,
+    }));
     if (!stage || stage.RoleName !== config.role)
       return req.reject(400, "Workflow role configuration mismatch.");
     const role = await tx.run(
