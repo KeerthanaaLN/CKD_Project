@@ -1,6 +1,246 @@
-<mvc:View controllerName="ns.qprstatusupdate.controller.CKD"
+<mvc:View
+    controllerName="ns.qprstatusupdate.controller.CKD"
+    xmlns="sap.m"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <Page id="page" title="{i18n>title}">
-    </Page>
+    xmlns:tnt="sap.tnt"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+>
+    <tnt:ToolPage id="toolPage">
+        <tnt:header>
+            <tnt:ToolHeader>
+                <Button
+                    icon="sap-icon://menu2"
+                    type="Transparent"
+                    press="onToggleSideNav"
+                />
+                <Image
+                    src="https://images.seeklogo.com/logo-png/36/2/royal-enfield-logo-png_seeklogo-361484.png"
+                    width="30px"
+                />
+
+                <Image
+                    src="https://www.royalenfield.com/content/dam/royal-enfield/india/logos/logo.svg"
+                    width="140px"
+                    press="onLogoPress"
+                    class="logoGap"
+                />
+
+                <ToolbarSpacer />
+
+                <VBox alignItems="Center">
+                    <Title
+                        text="QPR STATUS UPDATE"
+                        level="H1"
+                        class="appHeaderTitle"
+                    />
+                    <Text
+                        text="Workflow Management"
+                        class="subTitleText"
+                    />
+                </VBox>
+                <ToolbarSpacer />
+            </tnt:ToolHeader>
+        </tnt:header>
+        <tnt:sideContent>
+            <tnt:SideNavigation
+                id="sideNavigation"
+                expanded="true"
+                itemSelect="onItemSelect"
+            >
+                <!-- Side Navigation -->
+                <tnt:NavigationList>
+
+                    <tnt:NavigationListItem
+                        text="Finance INR Pricing"
+                        icon="sap-icon://money-bills"
+                        key="finance"
+                        enabled="{= %{roleData>/roles} ? %{roleData>/roles}.indexOf('Finance INR Pricing') > -1 : false }"
+                    />
+
+                    <tnt:NavigationListItem
+                        text="Spares Country Pricing"
+                        icon="sap-icon://money-bills"
+                        key="spares"
+                        enabled="{= ${roleData>/roles}.indexOf('Spares Country Pricing') > -1 }"
+                    />
+
+                    <tnt:NavigationListItem
+                        text="Project Team - Shipment Packing"
+                        icon="sap-icon://project-definition-triangle-2"
+                        key="project"
+                        enabled="{= ${roleData>/roles}.indexOf('Project Team - Shipment Packing') > -1 }"
+                    />
+
+                    <tnt:NavigationListItem
+                        text="DCD Transport Cost"
+                        icon="sap-icon://shipping-status"
+                        key="logistics"
+                        enabled="{= ${roleData>/roles}.indexOf('DCD Transport Cost') > -1 }"
+                    />
+
+                    <tnt:NavigationListItem
+                        text="QPR Approval manufacturing Quality Head"
+                        icon="sap-icon://manager"
+                        key="projectHead"
+                        enabled="{= ${roleData>/roles}.indexOf('QPR Approval manufacturing Quality Head') > -1 }"
+                    />
+
+                    <tnt:NavigationListItem
+                        text="DCD Shipment Invoicing"
+                        icon="sap-icon://employee"
+                        key="logisticsHead"
+                        enabled="{= ${roleData>/roles}.indexOf('DCD Shipment Invoicing') > -1 }"
+                    />
+
+                </tnt:NavigationList>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+
+        <tnt:mainContents>
+            <VBox width="100%">
+                <!--LANDING AREA -->
+                <VBox id="landingSection">
+                    <!-- SLIDER -->
+                    <Carousel
+                        id="mainCarousel"
+                        height="350px"
+                        loop="true"
+                        showPageIndicator="false"
+                    >
+                        <pages>
+                            <Page
+                                showHeader="false"
+                                class="dmSlide dmSlide1"
+                            />
+                            <Page
+                                showHeader="false"
+                                class="dmSlide dmSlide2"
+                            />
+                            <Page
+                                showHeader="false"
+                                class="dmSlide dmSlide3"
+                            />
+                        </pages>
+                    </Carousel>
+
+                    <!-- TILES -->
+                    <FlexBox
+                        wrap="Wrap"
+                        class="dmTileRow"
+                    >
+                        
+                        <GenericTile
+                            header="Finance INR Pricing"
+                            subheader="Review financial approvals"
+                            press="onNavFinance"
+                            state="{= %{roleData>/roles} ? (%{roleData>/roles}.indexOf('Finance INR Pricing') > -1 ? 'Loaded' : 'Disabled') : 'Disabled' }"
+                            class="dmTile"
+                        >
+                            <tileContent>
+                                <TileContent>
+                                    <content>
+                                        <ImageContent
+                                            src="sap-icon://money-bills"
+                                        />
+                                    </content>
+                                </TileContent>
+                            </tileContent>
+                        </GenericTile>
+                        <GenericTile
+                            header="Spares Country Pricing"
+                            subheader="Review spares approvals"
+                            press="onNavSpares"
+                            state="{= %{roleData>/roles} ? (%{roleData>/roles}.indexOf('Spares Country Pricing') > -1 ? 'Loaded' : 'Disabled') : 'Disabled' }"
+                            class="dmTile"
+                        >
+                            <tileContent>
+                                <TileContent>
+                                    <content>
+                                        <ImageContent
+                                            src="sap-icon://money-bills"
+                                        />
+                                    </content>
+                                </TileContent>
+                            </tileContent>
+                        </GenericTile>
+                        <GenericTile
+                            header="Project Team - Shipment Packing"
+                            subheader="Manage project activities"
+                            press="onNavProject"
+                            state="{= ${roleData>/roles}.indexOf('Project Team - Shipment Packing') > -1 ? 'Loaded' : 'Disabled' }"
+                            class="dmTile"
+                        >
+                            <tileContent>
+                                <TileContent>
+                                    <content>
+                                        <ImageContent
+                                            src="sap-icon://project-definition-triangle-2"
+                                        />
+                                    </content>
+                                </TileContent>
+                            </tileContent>
+                        </GenericTile>
+                        <GenericTile
+                            header="DCD Transport Cost"
+                            subheader="Track shipment status"
+                            press="onNavLogistics"
+                            state="{= ${roleData>/roles}.indexOf('DCD Transport Cost') > -1 ? 'Loaded' : 'Disabled' }"
+                            class="dmTile"
+                        >
+                            <tileContent>
+                                <TileContent>
+                                    <content>
+                                        <ImageContent
+                                            src="sap-icon://shipping-status"
+                                        />
+                                    </content>
+                                </TileContent>
+                            </tileContent>
+                        </GenericTile>
+                        <GenericTile
+                            header="QPR Approval manufacturing Quality Head"
+                            subheader="Approve project requests"
+                            press="onNavProjectHead"
+                            state="{= ${roleData>/roles}.indexOf('QPR Approval manufacturing Quality Head') > -1 ? 'Loaded' : 'Disabled' }"
+                            class="dmTile"
+                        >
+                            <tileContent>
+                                <TileContent>
+                                    <content>
+                                        <ImageContent
+                                            src="sap-icon://manager"
+                                        />
+                                    </content>
+                                </TileContent>
+                            </tileContent>
+                        </GenericTile>
+                        <GenericTile
+                            header="DCD Shipment Invoicing"
+                            subheader="Approve logistics activities"
+                            press="onNavLogisticsHead"
+                            state="{= ${roleData>/roles}.indexOf('DCD Shipment Invoicing') > -1 ? 'Loaded' : 'Disabled' }"
+                            class="dmTile"
+                        >
+                            <tileContent>
+                                <TileContent>
+                                    <content>
+                                        <ImageContent
+                                            src="sap-icon://employee"
+                                        />
+                                    </content>
+                                </TileContent>
+                            </tileContent>
+                        </GenericTile>
+                    </FlexBox>
+                </VBox>
+                <!--  PAGE AREA -->
+                <App
+                    id="appContainer"
+                    visible="false"
+                />
+            </VBox>
+        </tnt:mainContents>
+    </tnt:ToolPage>
 </mvc:View>
