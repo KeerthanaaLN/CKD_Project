@@ -9,4 +9,5 @@ Stage,StageName,RoleName,ScreenName,NextStage,IsFinal,Active
 08,Project Team - Shipment Packing,Project Team - Shipment Packing,Approver7,09,false,true
 09,DCD Transport Cost,DCD Transport Cost,Approver8,10,false,true
 10,QPR Approval manufacturing Quality Head,QPR Approval manufacturing Quality Head,Approver9,11,false,true
-11,DCD Shipment Invoicing,DCD Shipment Invoicing,Approver10,,true,true
+11,DCD Shipment Invoicing,DCD Shipment Invoicing,Approver10,12,false,true
+12,Assembler Receipt Acknowledgement,Assembler Receipt Acknowledgement,Assembler,,true,true

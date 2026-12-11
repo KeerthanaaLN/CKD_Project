@@ -219,6 +219,9 @@ service CKDQPRService {
     // Cost Details
     UnitCost        : Decimal(16,3);
     UnitCostSd      : Decimal(16,3);
+    CurrencySd      : String(5);
+    TotalMatCostRe  : Decimal(16,3);
+    TotalMatCostAs  : Decimal(16,3);
 
     // Weight Details
     WeightEa        : Decimal(14,4);

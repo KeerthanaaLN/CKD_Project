@@ -38,7 +38,7 @@ entity HeaderItemSet {
 
         HuNumber      : String(20);
 
-        BilledQty     : Decimal(15, 3);
+        BilledQty : Decimal(13, 3) default 0;
 
         Uom           : String(5);
 
@@ -206,7 +206,7 @@ entity Role_QPRNumber {
 }
 
 entity QPRApprvHeaderItem {
-        BilledQty               : Decimal(15, 3) not null;
+        BilledQty : Decimal(13, 3) default 0;
         ClaimQty                : Decimal(15, 3) not null;
         ApprvdQty               : Decimal(15, 3) not null default 0;
         DispatchQty             : Decimal(15, 3) not null default 0;

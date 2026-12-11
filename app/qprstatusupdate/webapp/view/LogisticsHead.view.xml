@@ -1,0 +1,547 @@
+<mvc:View
+    controllerName="ns.qprstatusupdate.controller.LogisticsHead"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified"
+>
+    <Page
+        title="Logistics Shipment - DCD Shipment Invoicing"
+        showHeader="true"
+        showFooter="true"
+        enableScrolling="true"
+        showNavButton="true"
+        navButtonPress=".onBack"
+    >
+        <headerContent>
+            <Button
+                icon="sap-icon://refresh"
+                tooltip="Refresh"
+                press=".onRefresh"
+            />
+        </headerContent>
+
+        <content>
+            <VBox class="mainBackground sapUiSmallMargin">
+                <!-- ================= FILTER SECTION ================= -->
+                <FlexBox
+                    wrap="Wrap"
+                    justifyContent="SpaceBetween"
+                    alignItems="Start"
+                    class="sapUiSmallMarginBottom"
+                    width="100%"
+                >
+                    <VBox>
+                        <!-- Row 1 : Assembler + QPR + Invoice + SO + Go -->
+                        <FlexBox
+                            wrap="Wrap"
+                            alignItems="End"
+                            class="sapUiSmallMarginTop"
+                        >
+                            <VBox
+                                width="16rem"
+                                class="sapUiSmallMarginEnd"
+                            >
+                                <Label text="Assembler Id" />
+
+                                <ComboBox
+                                    id="logisticsHeadAssemblerComboBox"
+                                    width="15rem"
+                                    selectedKey="{viewModel>/selectedAssemblerId}"
+                                    change=".onAssemblerChange"
+                                    filterSecondaryValues="true"
+                                    showSecondaryValues="true"
+                                    items="{path:'viewModel>/assemblerList', templateShareable:false}"
+                                >
+                                    <core:ListItem
+                                        key="{viewModel>AssemblerId}"
+                                        text="{viewModel>AssemblerId} - {viewModel>AssemblerName}"
+                                    />
+                                </ComboBox>
+                            </VBox>
+
+                            <VBox
+                                width="16rem"
+                                class="sapUiSmallMarginEnd"
+                            >
+                                <Label text="QPR Number" />
+
+                                <Select
+                                    width="100%"
+                                    selectedKey="{viewModel>/selectedQPR}"
+                                    forceSelection="false"
+                                    change=".onQPRChange"
+                                    items="{viewModel>/qprList}"
+                                >
+                                    <core:Item
+                                        key="{viewModel>SelectionKey}"
+                                        text="{viewModel>QprNumber}"
+                                    />
+                                </Select>
+                            </VBox>
+
+                            <VBox
+                                width="9rem"
+                                class="sapUiSmallMarginEnd"
+                            >
+                                <Label text="Invoice Number" />
+
+                                <Input
+                                    width="100%"
+                                    value="{viewModel>/selectedInvoice}"
+                                    editable="false"
+                                />
+                            </VBox>
+
+                            <VBox
+                                width="9rem"
+                                class="sapUiSmallMarginEnd"
+                            >
+                                <Label text="Sales Order" />
+
+                                <Input
+                                    width="100%"
+                                    value="{viewModel>/selectedSO}"
+                                    editable="false"
+                                />
+                            </VBox>
+
+                            <VBox class="sapUiSmallMarginBegin">
+                                <Label text=" " />
+                                <Button
+                                    text="Go"
+                                    type="Emphasized"
+                                    press=".onGoPress"
+                                />
+                            </VBox>
+                        </FlexBox>
+
+                        <!-- ================= COST & REMARKS SECTION ================= -->
+                        <FlexBox
+                            wrap="Wrap"
+                            alignItems="End"
+                            class="sapUiSmallMarginTop"
+                        >
+                            <VBox
+                                width="9rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+                            >
+                                <Label
+                                    text="Freight Cost - RE"
+                                    required="true"
+                                />
+                                <Input
+                                    width="100%"
+                                    value="{viewModel>/TotalFrtCostRe}"
+                                    editable="false"
+                                />
+                            </VBox>
+
+                            <VBox
+                                width="9rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+                            >
+                                <Label
+                                    text="Material Cost - RE"
+                                    required="true"
+                                />
+                                <Input
+                                    width="100%"
+                                    value="{viewModel>/TotalMatCostRe}"
+                                    editable="false"
+                                />
+                            </VBox>
+
+                            <VBox
+                                width="9rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+                            >
+                                <Label
+                                    text="Total Cost - RE"
+                                    required="true"
+                                />
+                                <Input
+                                    width="100%"
+                                    value="{viewModel>/TotalCostRe}"
+                                    editable="false"
+                                />
+                            </VBox>
+
+                            <VBox
+                                width="10rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+                            >
+                                <Label
+                                    text="Freight Cost - Assembler"
+                                    required="true"
+                                />
+                                <Input
+                                    width="100%"
+                                    value="{viewModel>/TotalFrtCostAs}"
+                                    editable="false"
+                                />
+                            </VBox>
+
+                            <VBox
+                                width="11rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+                            >
+                                <Label
+                                    text="Material Cost - Assembler"
+                                    required="true"
+                                />
+                                <Input
+                                    width="100%"
+                                    value="{viewModel>/TotalMatCostAs}"
+                                    editable="false"
+                                />
+                            </VBox>
+
+                            <VBox
+                                width="10rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+                            >
+                                <Label
+                                    text="Total Cost - Assembler"
+                                    required="true"
+                                />
+                                <Input
+                                    width="100%"
+                                    value="{viewModel>/TotalCostAs}"
+                                    editable="false"
+                                />
+                            </VBox>
+
+                            <VBox
+                                width="15rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+                            >
+                                <Label text="Quality Remarks" />
+                                <Input
+                                    value="{viewModel>/QualityRemarks}"
+                                    editable="false"
+                                    width="100%"
+                                />
+                            </VBox>
+
+                            <VBox
+                                width="15rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+                            >
+                                <Label text="QualityHead Remarks" />
+                                <Input
+                                    value="{viewModel>/QualityHeadRemarks}"
+                                    editable="false"
+                                    width="100%"
+                                />
+                            </VBox>
+                        </FlexBox>
+                    </VBox>
+
+                    <!-- Attachments & Remarks -->
+                    <HBox
+                        width="100%"
+                        alignItems="Start"
+                        justifyContent="Start"
+                        class="sapUiMediumMarginEnd sapUiTinyMarginTop"
+                    >
+                        <VBox
+                            width="22rem"
+                            class="sapUiSmallMarginBegin"
+                        >
+                            <Label text="Attachments" />
+
+                            <Text
+                                text="(Image, Video, PDF, Excel, etc.)"
+                                class="attachmentSubLabel"
+                            />
+
+                            <HBox
+                                alignItems="Center"
+                                class="sapUiTinyMarginTop"
+                            >
+                                <unified:FileUploader
+                                    id="attachmentUploader"
+                                    buttonOnly="true"
+                                    buttonText="Add Attachments"
+                                    multiple="true"
+                                    sameFilenameAllowed="true"
+                                    change=".onAttachmentUpload"
+                                />
+
+                                <Button
+                                    id="viewAttachmentsButton"
+                                    text="View Attachments ({viewModel>/attachmentCount})"
+                                    icon="sap-icon://attachment"
+                                    class="sapUiSmallMarginBegin"
+                                    enabled="{= ${viewModel>/attachmentCount} > 0 }"
+                                    press=".onViewAttachments"
+                                />
+                            </HBox>
+                        </VBox>
+
+                        <VBox
+                            width="20rem"
+                            class="sapUiSmallMarginEnd"
+                        >
+                            <Label
+                                text="Remarks"
+                                required="true"
+                            />
+
+                            <TextArea
+                                value="{viewModel>/remarks}"
+                                placeholder="Enter Remarks"
+                                maxLength="200"
+                                rows="4"
+                                width="100%"
+                                growing="true"
+                                growingMaxLines="6"
+                            />
+                        </VBox>
+                    </HBox>
+                </FlexBox>
+
+                <!-- ================= LINE ITEMS TABLE ================= -->
+                <ScrollContainer
+                    horizontal="true"
+                    vertical="true"
+                    width="100%"
+                    height="300px"
+                >
+                    <Table
+                        id="logisticsHeadTable"
+                        width="1950px"
+                        inset="false"
+                        items="{viewModel>/lineItems}"
+                        mode="MultiSelect"
+                        includeItemInSelection="true"
+                        selectionChange=".onSelectionChange"
+                        updateFinished=".onTableUpdateFinished"
+                    >
+                        <columns>
+                            <Column width="10rem">
+                                <Text text="Country" />
+                            </Column>
+
+                            <Column width="10rem">
+                                <Text text="Model Family" />
+                            </Column>
+
+                            <Column width="10rem">
+                                <Text text="Model Group" />
+                            </Column>
+
+                            <Column width="10rem">
+                                <Text text="Part No" />
+                            </Column>
+
+                            <Column width="12rem">
+                                <Text text="Description" />
+                            </Column>
+
+                            <Column width="10rem">
+                                <Text text="Dispatched Quantity" />
+                            </Column>
+
+                            <Column width="9rem">
+                                <Text text="Cost Per Unit (INR)" />
+                            </Column>
+
+                            <Column width="8rem">
+                                <Text text="Currency (INR)" />
+                            </Column>
+
+                            <Column width="9rem">
+                                <Text text="Cost Per Unit by SD" />
+                            </Column>
+
+                            <Column width="8rem">
+                                <Text text="Currency by SD" />
+                            </Column>
+
+                            <Column width="9rem">
+                                <Text text="Each Weight KG" />
+                            </Column>
+
+                            <Column width="9rem">
+                                <Text text="Total Weight KG" />
+                            </Column>
+
+                            <Column width="14rem">
+                                <Text text="Case Number" />
+                            </Column>
+
+                            <Column width="9rem">
+                                <Text text="Dispatch Plant" />
+                            </Column>
+
+                            <Column width="10rem">
+                                <Text text="Sale Order Details" />
+                            </Column>
+
+                            <Column width="10rem">
+                                <Text text="Invoice Details" />
+                            </Column>
+
+                            <Column width="11rem">
+                                <Text text="Date of Dispatch" />
+                            </Column>
+
+                            <Column width="11rem">
+                                <Label
+                                    text="Airway Bill No"
+                                    required="true"
+                                />
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Input
+                                        value="{viewModel>Country}"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>ModelFamily}"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>ModelGroup}"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>ModelCode}"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>ModelDesc}"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>DispatchQty}"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>UnitCost}"
+                                        type="Number"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>Currency}"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>UnitCostSd}"
+                                        type="Number"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>CurrencySd}"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>WeightEa}"
+                                        type="Number"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>TotalWeight}"
+                                        type="Number"
+                                        editable="false"
+                                    />
+
+                                    <HBox
+                                        width="100%"
+                                        alignItems="Center"
+                                        justifyContent="Start"
+                                    >
+                                        <Input
+                                            width="10rem"
+                                            value="{viewModel>UpdCaseNumber}"
+                                            editable="false"
+                                        />
+
+                                        <Button
+                                            icon="sap-icon://hint"
+                                            type="Transparent"
+                                            press=".onCaseNumberDetailsPress"
+                                            tooltip="View Case Number Details"
+                                            visible="{= !!${viewModel>UpdCaseNumber} }"
+                                            class="sapUiTinyMarginBegin"
+                                        />
+                                    </HBox>
+
+                                    <Input
+                                        value="{viewModel>DispatchPlant}"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>SalesClaimNew}"
+                                        editable="true"
+                                        maxLength="10"
+                                        placeholder="Enter Sales Order"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>InvoiceNew}"
+                                        editable="true"
+                                        maxLength="10"
+                                        placeholder="Enter Invoice Number"
+                                    />
+
+                                    <DatePicker
+                                        value="{viewModel>DispatchDate}"
+                                        valueFormat="yyyy-MM-dd"
+                                        displayFormat="dd/MM/yyyy"
+                                        placeholder="Select Dispatch Date"
+                                        editable="true"
+                                        width="100%"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>AwbNumber}"
+                                        placeholder="Enter Airway Bill No"
+                                        maxLength="20"
+                                        required="true"
+                                        liveChange=".onAwbLiveChange"
+                                        valueState="{viewModel>AwbValueState}"
+                                        valueStateText="Airway Bill No is mandatory"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </ScrollContainer>
+            </VBox>
+        </content>
+
+        <!-- Footer -->
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+
+                <Button
+                    text="Submit"
+                    type="Accept"
+                    icon="sap-icon://accept"
+                    enabled="{viewModel>/submitEnabled}"
+                    press=".onSubmit"
+                />
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

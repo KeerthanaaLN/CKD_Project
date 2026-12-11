@@ -215,7 +215,7 @@ export default cds.service.impl(function () {
   });
 
   // Common approval workflow: stage-specific validation, shared persistence.
-  const approvalConfig = {
+const approvalConfig = {
     "02": {
       role: "QPR Acceptance CKD Assembler Quality",
       user: "Approval1",
@@ -237,19 +237,102 @@ export default cds.service.impl(function () {
       remarks: "CkdQualityRem",
       fields: ["ItemNo", "Accepted"],
     },
-   "05": {
-        role: "Project Team - Parts Details",
-        user: "Approval4",
-        date: "DateApproved4",
-        remarks: "ProjectComments",
-        fields: [
-            "ItemNo",
-            "Accepted",
-            "DispatchQty",
-            "ModelCode",
-            "ModelDesc"
-        ]
-    }
+    "05": {
+      role: "Project Team - Parts Details",
+      user: "Approval4",
+      date: "DateApproved4",
+      remarks: "ProjectComments",
+      fields: [
+        "ItemNo",
+        "Accepted",
+        "DispatchQty",
+        "ModelCode",
+        "ModelDesc",
+      ],
+    },
+    "06": {
+      role: "Finance INR Pricing",
+      user: "Approval5",
+      date: "DateApproved5",
+      remarks: "FinanceRem",
+      fields: [
+        "ItemNo",
+        "Accepted",
+        "UnitCost",
+      ],
+    },
+    "07": {
+      role: "Spares Country Pricing",
+      user: "SparesUpdBy",
+      date: "SparesUpdDt",
+      remarks: "SparesRem",
+      fields: [
+        "ItemNo",
+        "Accepted",
+        "UnitCost",
+        "UnitCostSd",
+        "CurrencySd",
+        "TotalMatCostRe",
+        "TotalMatCostAs",
+      ],
+    },
+    "08": {
+      role: "Project Team - Shipment Packing",
+      user: "ProjectPartsUpdBy",
+      date: "ProjectPartsUpdDt",
+      remarks: "ProjectPartsRem",
+      fields: [
+        "ItemNo",
+        "Accepted",
+        "ModelCode",
+        "ModelDesc",
+        "WeightEa",
+        "TotalWeight",
+      ],
+    },
+    "09": {
+      role: "DCD Transport Cost",
+      user: "LogCostUpdBy",
+      date: "LogCostUpdDt",
+      remarks: "LogisticsCostingRemarks",
+      fields: [
+        "ItemNo",
+        "Accepted",
+        "DispatchPlant",
+      ],
+    },
+    "10": {
+      role: "QPR Approval manufacturing Quality Head",
+      user: "QualityHeadRemarks", 
+      date: "DateApproved5",
+      remarks: "QualityHeadRemarks",
+      fields: ["ItemNo", "Accepted"],
+    },
+    "11": {
+      role: "DCD Shipment Invoicing",
+      user: "DcdShipmentUpdBy",
+      date: "DcdShipUpdDt",
+      remarks: "DcdShipmentRem",
+      fields: [
+        "ItemNo",
+        "Accepted",
+        "AwbNumber",
+        "SalesClaimNew",
+        "InvoiceNew",
+        "DispatchDate",
+      ],
+    },
+    "12": {
+      role: "Assembler Receipt Acknowledgement",
+      user: "AcknowledgedBy",
+      date: "AcknowledgedDt",
+      remarks: "AcknowledgedRem",
+      fields: [
+        "ItemNo",
+        "Accepted",
+        "AcknldgQty",
+      ],
+    },
   };
 
   this.on("processQPRApproval", async function (req) {
@@ -407,55 +490,196 @@ export default cds.service.impl(function () {
       }
       if (accepted && Stage === "05") {
 
-    const dispatchQty = Number(item.DispatchQty);
-    const approvedQty = Number(row.ApprvdQty);
+        const dispatchQty = Number(item.DispatchQty);
+        const approvedQty = Number(row.ApprvdQty);
 
-    if (
-        item.DispatchQty == null ||
-        String(item.DispatchQty).trim() === "" ||
-        !Number.isFinite(dispatchQty) ||
-        !Number.isFinite(approvedQty) ||
-        dispatchQty < 0 ||
-        dispatchQty < approvedQty ||
-        Math.abs(
+        if (
+          item.DispatchQty == null ||
+          String(item.DispatchQty).trim() === "" ||
+          !Number.isFinite(dispatchQty) ||
+          !Number.isFinite(approvedQty) ||
+          dispatchQty < 0 ||
+          dispatchQty < approvedQty ||
+          Math.abs(
             dispatchQty * 1000 -
             Math.round(dispatchQty * 1000)
-        ) > 0.000001
-    ) {
-        return req.reject(
+          ) > 0.000001
+        ) {
+          return req.reject(
             400,
             "Invalid Dispatch Quantity for item " +
             row.ItemNo
-        );
-    }
+          );
+        }
 
-    const modelCode = String(
-        item.ModelCode || ""
-    ).trim();
+        const modelCode = String(
+          item.ModelCode || ""
+        ).trim();
 
-    const modelDesc = String(
-        item.ModelDesc || ""
-    ).trim();
+        const modelDesc = String(
+          item.ModelDesc || ""
+        ).trim();
 
-    if (
-        !modelCode ||
-        modelCode.length > 40 ||
-        modelDesc.length > 150
-    ) {
-        return req.reject(
+        if (
+          !modelCode ||
+          modelCode.length > 40 ||
+          modelDesc.length > 150
+        ) {
+          return req.reject(
             400,
             "Invalid Part Number for item " +
             row.ItemNo
-        );
-    }
+          );
+        }
 
-    Object.assign(data, {
-        DispatchQty: dispatchQty,
-        ModelCode: modelCode,
-        ModelDesc: modelDesc
-    });
-}
+        Object.assign(data, {
+          DispatchQty: dispatchQty,
+          ModelCode: modelCode,
+          ModelDesc: modelDesc
+        });
+      }
+      if (accepted && Stage === "06") {
+        const unitCost = Number(item.UnitCost);
 
+        if (
+          item.UnitCost == null ||
+          String(item.UnitCost).trim() === "" ||
+          !Number.isFinite(unitCost) ||
+          unitCost <= 0
+        ) {
+          return req.reject(
+            400,
+            "Invalid Cost Per Unit (INR) for item " + row.ItemNo,
+          );
+        }
+
+        Object.assign(data, {
+          UnitCost: unitCost,
+          Currency: "INR",
+          FinUpdBy: Mail,
+          FinUpdDate: now,
+        });
+      }
+
+      if (accepted && Stage === "07") {
+        const sdCost =
+          item.UnitCostSd != null && String(item.UnitCostSd).trim() !== ""
+            ? Number(item.UnitCostSd)
+            : null;
+
+        if (sdCost !== null && (!Number.isFinite(sdCost) || sdCost < 0)) {
+          return req.reject(
+            400,
+            "Invalid Cost Per Unit by SD for item " + row.ItemNo,
+          );
+        }
+
+        const totalMatCostRe = Number(item.TotalMatCostRe ?? 0);
+        const totalMatCostAs = Number(item.TotalMatCostAs ?? 0);
+
+        Object.assign(data, {
+          UnitCostSd: sdCost !== null ? sdCost : Number(row.UnitCostSd || 0),
+          CurrencySd: String(item.CurrencySd || "").trim(),
+          TotalMatCostRe: Number.isFinite(totalMatCostRe)
+            ? totalMatCostRe
+            : 0,
+          TotalMatCostAs: Number.isFinite(totalMatCostAs)
+            ? totalMatCostAs
+            : 0,
+        });
+      }
+      if (accepted && Stage === "08") {
+        const weightEa = Number(item.WeightEa);
+        const dispatchQty = Number(row.DispatchQty || 0);
+        const totalWeight =
+          item.TotalWeight != null
+            ? Number(item.TotalWeight)
+            : Number((weightEa * dispatchQty).toFixed(4));
+
+        if (!Number.isFinite(weightEa) || weightEa < 0) {
+          return req.reject(
+            400,
+            "Invalid Net Weight for item " + row.ItemNo
+          );
+        }
+
+        const modelCode = String(item.ModelCode || row.ModelCode || "").trim();
+        const modelDesc = String(item.ModelDesc || row.ModelDesc || "").trim();
+
+        Object.assign(data, {
+          ModelCode: modelCode,
+          ModelDesc: modelDesc,
+          WeightEa: weightEa,
+          TotalWeight: Number.isFinite(totalWeight) ? totalWeight : 0
+        });
+      }
+      if (accepted && Stage === "09") {
+        const dispatchPlant = String(item.DispatchPlant || "").trim();
+
+        if (!dispatchPlant || dispatchPlant.length > 4) {
+          return req.reject(
+            400,
+            "Invalid Dispatch Plant for item " + row.ItemNo,
+          );
+        }
+
+        Object.assign(data, {
+          DispatchPlant: dispatchPlant,
+          LogCostUpdBy: Mail,
+          LogCostUpdDt: now,
+        });
+      }
+      if (accepted && Stage === "11") {
+        const awbNumber = String(item.AwbNumber || "").trim();
+
+        if (!awbNumber || awbNumber.length > 20) {
+          return req.reject(
+            400,
+            "Invalid Airway Bill No for item " + row.ItemNo,
+          );
+        }
+
+        const salesClaimNew = String(item.SalesClaimNew || "").trim();
+        const invoiceNew = String(item.InvoiceNew || "").trim();
+
+        if (salesClaimNew.length > 10 || invoiceNew.length > 10) {
+          return req.reject(
+            400,
+            "Sales Order or Invoice Details exceed 10 characters for item " + row.ItemNo,
+          );
+        }
+
+        Object.assign(data, {
+          AwbNumber: awbNumber,
+          SalesClaimNew: salesClaimNew,
+          InvoiceNew: invoiceNew,
+          DispatchDate: item.DispatchDate || null,
+          DcdShipmentUpdBy: Mail,
+          DcdShipUpdDt: now,
+        });
+      }
+      if (accepted && Stage === "12") {
+        const ackQty =
+          item.AcknldgQty != null && String(item.AcknldgQty).trim() !== ""
+            ? Number(item.AcknldgQty)
+            : Number(row.DispatchQty || row.ApprvdQty || 0);
+
+        const maxQty = Number(row.DispatchQty || row.ApprvdQty || 0);
+
+        if (!Number.isFinite(ackQty) || ackQty < 0 || ackQty > maxQty) {
+          return req.reject(
+            400,
+            "Invalid Acknowledged Quantity for item " + row.ItemNo,
+          );
+        }
+
+        Object.assign(data, {
+          AcknldgQty: ackQty,
+          AcknowledgedBy: Mail,
+          AcknowledgedDt: now,
+        });
+      }
+      
       processed.push({ row, accepted, partial, data });
     }
     const approved = processed.filter((x) => x.accepted).length;
@@ -1088,9 +1312,9 @@ export default cds.service.impl(function () {
           400,
 
           "Claim Quantity cannot exceed Available Quantity (" +
-            nAvailableQty +
-            ") for Part Number " +
-            oMaster.ModelCode,
+          nAvailableQty +
+          ") for Part Number " +
+          oMaster.ModelCode,
         );
       }
 

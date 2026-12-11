@@ -5,13 +5,22 @@
     xmlns:core="sap.ui.core"
 >
     <Page
-        title="Receipt Confirmation"
+        title="Assembler Receipt Acknowledgement"
         showHeader="true"
         showFooter="true"
         enableScrolling="true"
+        showNavButton="true"
+        navButtonPress=".onBack"
     >
+        <headerContent>
+            <Button
+                icon="sap-icon://refresh"
+                tooltip="Refresh"
+                press=".onRefresh"
+            />
+        </headerContent>
+
         <content>
-            <!-- Use plain VBox like Main.view.xml -->
             <VBox class="mainBackground sapUiSmallMargin">
                 <FlexBox
                     wrap="Wrap"
@@ -21,19 +30,21 @@
                     width="100%"
                 >
                     <VBox>
+                        <!-- Row 1 : Assembler + QPR + Invoice + SO + Go -->
                         <FlexBox
                             wrap="Wrap"
                             alignItems="End"
                         >
                             <VBox
-                                width="15rem"
+                                width="16rem"
                                 class="sapUiSmallMarginEnd"
                             >
                                 <Label text="Assembler Id" />
 
                                 <ComboBox
+                                    id="assemblerAckComboBox"
                                     width="15rem"
-                                    value="{viewModel>/selectedAssemblerDisplay}"
+                                    selectedKey="{viewModel>/selectedAssemblerId}"
                                     change=".onAssemblerChange"
                                     filterSecondaryValues="true"
                                     showSecondaryValues="true"
@@ -47,7 +58,7 @@
                             </VBox>
 
                             <VBox
-                                width="15rem"
+                                width="16rem"
                                 class="sapUiSmallMarginEnd"
                             >
                                 <Label text="QPR Number" />
@@ -60,14 +71,14 @@
                                     items="{viewModel>/qprList}"
                                 >
                                     <core:Item
-                                        key="{viewModel>QprNumber}"
+                                        key="{viewModel>SelectionKey}"
                                         text="{viewModel>QprNumber}"
                                     />
                                 </Select>
                             </VBox>
 
                             <VBox
-                                width="8rem"
+                                width="9rem"
                                 class="sapUiSmallMarginEnd"
                             >
                                 <Label text="Invoice Number" />
@@ -80,7 +91,7 @@
                             </VBox>
 
                             <VBox
-                                width="8rem"
+                                width="9rem"
                                 class="sapUiSmallMarginEnd"
                             >
                                 <Label text="Sales Order" />
@@ -97,11 +108,12 @@
                                 <Button
                                     text="Go"
                                     type="Emphasized"
-                                    press="onGoPress"
+                                    press=".onGoPress"
                                 />
                             </VBox>
                         </FlexBox>
 
+                        <!-- Row 2 : Cost Summary & Attachments -->
                         <FlexBox
                             wrap="Wrap"
                             alignItems="End"
@@ -115,7 +127,6 @@
                                     text="Freight Cost - RE"
                                     required="true"
                                 />
-
                                 <Input
                                     width="100%"
                                     value="{viewModel>/TotalFrtCostRe}"
@@ -161,7 +172,6 @@
                                     text="Freight Cost - Assembler"
                                     required="true"
                                 />
-
                                 <Input
                                     width="100%"
                                     value="{viewModel>/TotalFrtCostAs}"
@@ -185,7 +195,7 @@
                             </VBox>
 
                             <VBox
-                                width="9rem"
+                                width="10rem"
                                 class="sapUiSmallMarginEnd"
                             >
                                 <Label
@@ -198,13 +208,12 @@
                                     editable="false"
                                 />
                             </VBox>
-                           <!-- ================= ATTACHMENTS (VIEW ONLY) ================= -->
+
                             <VBox
-                                width="12rem"
+                                width="13rem"
                                 class="sapUiSmallMarginEnd"
                             >
                                 <Label text="Attachments" />
-                                
                                 <Button
                                     id="viewAttachmentsButton"
                                     text="View Attachments ({viewModel>/attachmentCount})"
@@ -216,13 +225,14 @@
                             </VBox>
                         </FlexBox>
 
+                        <!-- Row 3 : Remarks -->
                         <FlexBox
                             wrap="Wrap"
                             alignItems="End"
                             class="sapUiSmallMarginTop"
                         >
                             <VBox
-                                width="15rem"
+                                width="20rem"
                                 class="sapUiMediumMarginEnd sapUiTinyMarginTop"
                             >
                                 <Label
@@ -233,6 +243,7 @@
                                 <TextArea
                                     value="{viewModel>/remarks}"
                                     placeholder="Enter Remarks"
+                                    maxLength="200"
                                     rows="4"
                                     width="100%"
                                     growing="true"
@@ -243,23 +254,23 @@
                     </VBox>
                 </FlexBox>
 
+                <!-- ================= LINE ITEMS TABLE ================= -->
                 <ScrollContainer
                     horizontal="true"
                     vertical="true"
                     width="100%"
-                    height="230px"
+                    height="280px"
                 >
                     <Table
                         id="lineItemTable"
-                        width="1600px"
+                        width="1750px"
                         inset="false"
                         items="{viewModel>/lineItems}"
                         mode="MultiSelect"
                         includeItemInSelection="true"
                         selectionChange=".onSelectionChange"
-                        updateFinished=".onLineItemsUpdateFinished"
+                        updateFinished=".onTableUpdateFinished"
                     >
-                        <!-- Columns -->
                         <columns>
                             <Column width="10rem">
                                 <Text text="Country" />
@@ -284,32 +295,39 @@
                             <Column width="10rem">
                                 <Text text="Dispatched Quantity" />
                             </Column>
-                            <Column width="8rem">
+
+                            <Column width="9rem">
                                 <Text text="Each Weight KG" />
                             </Column>
 
-                            <Column width="8rem">
+                            <Column width="9rem">
                                 <Text text="Total Weight KG" />
                             </Column>
 
-                            <Column width="15rem">
+                            <Column width="14rem">
                                 <Text text="Case Number" />
                             </Column>
-                            <Column width="8rem">
+
+                            <Column width="9rem">
                                 <Text text="Dispatch Plant" />
                             </Column>
-                            <Column width="8rem">
+
+                            <Column width="10rem">
                                 <Text text="Sale Order Details" />
                             </Column>
-                            <Column width="8rem">
+
+                            <Column width="10rem">
                                 <Text text="Invoice Details" />
                             </Column>
-                            <Column width="8rem">
+
+                            <Column width="10rem">
                                 <Text text="Date of Dispatch" />
                             </Column>
-                            <Column width="8rem">
+
+                            <Column width="11rem">
                                 <Text text="Airway Bill No" />
                             </Column>
+
                             <Column width="12rem">
                                 <Label
                                     text="Acknowledged Quantity"
@@ -318,7 +336,6 @@
                             </Column>
                         </columns>
 
-                        <!-- Row Template -->
                         <items>
                             <ColumnListItem>
                                 <cells>
@@ -351,14 +368,17 @@
                                         value="{viewModel>DispatchQty}"
                                         editable="false"
                                     />
+
                                     <Input
                                         value="{viewModel>WeightEa}"
                                         editable="false"
                                     />
+
                                     <Input
                                         value="{viewModel>TotalWeight}"
                                         editable="false"
                                     />
+
                                     <HBox
                                         width="100%"
                                         alignItems="Center"
@@ -379,14 +399,17 @@
                                             class="sapUiTinyMarginBegin"
                                         />
                                     </HBox>
+
                                     <Input
                                         value="{viewModel>DispatchPlant}"
                                         editable="false"
                                     />
+
                                     <Input
                                         value="{viewModel>SalesClaimNew}"
                                         editable="false"
                                     />
+
                                     <Input
                                         value="{viewModel>InvoiceNew}"
                                         editable="false"
@@ -399,14 +422,19 @@
                                         }"
                                         editable="false"
                                     />
+
                                     <Input
                                         value="{viewModel>AwbNumber}"
                                         editable="false"
                                     />
+
                                     <Input
                                         value="{viewModel>AcknldgQty}"
+                                        type="Number"
                                         editable="true"
-                                        liveChange="onAckQtyChange"
+                                        liveChange=".onAckQtyChange"
+                                        valueState="{viewModel>AckQtyState}"
+                                        valueStateText="{viewModel>AckQtyStateText}"
                                     />
                                 </cells>
                             </ColumnListItem>
@@ -425,7 +453,8 @@
                     text="Submit"
                     type="Accept"
                     icon="sap-icon://accept"
-                    press="onSubmit"
+                    enabled="{viewModel>/submitEnabled}"
+                    press=".onSubmit"
                 />
             </Toolbar>
         </footer>

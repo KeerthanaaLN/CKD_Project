@@ -1,1 +1,2 @@
 TaskId,QprNumber,InvoiceNo,SalesClaim,AssemblerId,Stage,StageName,ApproverMail,RoleName,TaskStatus,AssignedAt,ActionAt,ActionBy,Remarks
+11111111-1111-4111-8111-111111111106,QPR_TH1_001_ORG_A_111226,55030849,836039,ASM001,11,Finance INR Pricing,abinaya.kumanan@laderatechnology.com,Finance INR Pricing,PENDING,2026-12-11T05:40:53Z,,,

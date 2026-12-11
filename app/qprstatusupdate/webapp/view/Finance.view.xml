@@ -1,0 +1,255 @@
+<mvc:View
+    controllerName="ns.qprstatusupdate.controller.Finance"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        title="Finance INR Pricing"
+        showHeader="true"
+        showFooter="true"
+        enableScrolling="true"
+        showNavButton="true"
+        navButtonPress=".onBack"
+    >
+        <headerContent>
+            <Button
+                icon="sap-icon://refresh"
+                tooltip="Refresh"
+                press=".onRefresh"
+            />
+        </headerContent>
+
+        <content>
+            <VBox class="mainBackground sapUiSmallMargin">
+                <!-- ================= FILTER SECTION ================= -->
+                <FlexBox
+                    wrap="Wrap"
+                    justifyContent="SpaceBetween"
+                    alignItems="Start"
+                    class="sapUiSmallMarginBottom"
+                >
+                    <!-- Left Side : Assembler + QPR + Invoice + SO + Go -->
+                    <FlexBox
+                        wrap="Wrap"
+                        alignItems="End"
+                        class="sapUiSmallMarginTop"
+                    >
+                        <VBox
+                            width="18rem"
+                            class="sapUiSmallMarginEnd"
+                        >
+                            <Label text="Assembler Id" />
+
+                            <ComboBox
+                                id="assemblerComboBox"
+                                width="16rem"
+                                selectedKey="{viewModel>/selectedAssemblerId}"
+                                change=".onAssemblerChange"
+                                filterSecondaryValues="true"
+                                showSecondaryValues="true"
+                                items="{path:'viewModel>/assemblerList', templateShareable:false}"
+                            >
+                                <core:ListItem
+                                    key="{viewModel>AssemblerId}"
+                                    text="{viewModel>AssemblerId} - {viewModel>AssemblerName}"
+                                />
+                            </ComboBox>
+                        </VBox>
+
+                        <VBox
+                            width="16rem"
+                            class="sapUiSmallMarginEnd"
+                        >
+                            <Label text="QPR Number" />
+
+                            <Select
+                                width="100%"
+                                selectedKey="{viewModel>/selectedQPR}"
+                                forceSelection="false"
+                                change=".onQPRChange"
+                                items="{viewModel>/qprList}"
+                            >
+                                <core:Item
+                                    key="{viewModel>SelectionKey}"
+                                    text="{viewModel>QprNumber}"
+                                />
+                            </Select>
+                        </VBox>
+
+                        <VBox
+                            width="9rem"
+                            class="sapUiSmallMarginEnd"
+                        >
+                            <Label text="Invoice Number" />
+
+                            <Input
+                                width="100%"
+                                value="{viewModel>/selectedInvoice}"
+                                editable="false"
+                            />
+                        </VBox>
+
+                        <VBox
+                            width="9rem"
+                            class="sapUiSmallMarginEnd"
+                        >
+                            <Label text="Sales Order" />
+
+                            <Input
+                                width="100%"
+                                value="{viewModel>/selectedSO}"
+                                editable="false"
+                            />
+                        </VBox>
+
+                        <VBox class="sapUiSmallMarginTop sapUiSmallMarginBegin">
+                            <Button
+                                text="Go"
+                                type="Emphasized"
+                                press=".onGoPress"
+                            />
+                        </VBox>
+                    </FlexBox>
+
+                    <!-- Right Side : Remarks -->
+                    <VBox
+                        width="20rem"
+                        class="sapUiSmallMarginTop sapUiMediumMarginEnd"
+                    >
+                        <Label
+                            text="Remarks"
+                            required="true"
+                        />
+
+                        <TextArea
+                            value="{viewModel>/remarks}"
+                            placeholder="Enter remarks"
+                            maxLength="200"
+                            rows="4"
+                            width="100%"
+                            growing="true"
+                            growingMaxLines="6"
+                        />
+                    </VBox>
+                </FlexBox>
+
+                <!-- ================= TABLE ================= -->
+                <ScrollContainer
+                    horizontal="true"
+                    vertical="true"
+                    width="100%"
+                    height="100%"
+                >
+                    <Table
+                        id="financeItemTable"
+                        width="1600px"
+                        inset="false"
+                        items="{viewModel>/lineItems}"
+                        mode="MultiSelect"
+                        selectionChange=".onSelectionChange"
+                        updateFinished=".onTableUpdateFinished"
+                    >
+                        <columns>
+                            <Column width="10rem">
+                                <Text text="Country" />
+                            </Column>
+
+                            <Column width="10rem">
+                                <Text text="Model Family" />
+                            </Column>
+
+                            <Column width="10rem">
+                                <Text text="Model Group" />
+                            </Column>
+
+                            <Column width="10rem">
+                                <Text text="Part No" />
+                            </Column>
+
+                            <Column width="12rem">
+                                <Text text="Description" />
+                            </Column>
+
+                            <Column width="8rem">
+                                <Text text="Dispatched Quantity" />
+                            </Column>
+
+                            <Column width="9rem">
+                                <Text text="Cost Per Unit (INR)" />
+                            </Column>
+
+                            <Column width="8rem">
+                                <Text text="Currency" />
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Input
+                                        value="{viewModel>Country}"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>ModelFamily}"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>ModelGroup}"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>ModelCode}"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>ModelDesc}"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>DispatchQty}"
+                                        editable="false"
+                                    />
+
+                                    <Input
+                                        value="{viewModel>UnitCost}"
+                                        type="Number"
+                                        placeholder="Enter Cost"
+                                        liveChange=".onUnitCostChange"
+                                    />
+
+                                    <Input
+                                        width="100%"
+                                        value="{viewModel>Currency}"
+                                        editable="false"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </ScrollContainer>
+            </VBox>
+        </content>
+
+        <!-- ================= FOOTER ================= -->
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+
+                <Button
+                    text="Submit"
+                    type="Accept"
+                    icon="sap-icon://accept"
+                    enabled="{viewModel>/submitEnabled}"
+                    press=".onSubmit"
+                />
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

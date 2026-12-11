@@ -43,7 +43,7 @@
     }
   },
   "sap.ui5": {
-    "flexEnabled": true,
+    "flexEnabled": false,
     "dependencies": {
       "minUI5Version": "1.154.0",
       "libs": {
@@ -98,12 +98,23 @@
           "target": [
             "TargetCKD"
           ]
+        },
+        {
+          "name": "RouteFinance",
+          "pattern": "finance",
+          "target": [
+            "TargetFinance"
+          ]
         }
       ],
       "targets": {
         "TargetCKD": {
           "id": "CKD",
           "name": "CKD"
+        },
+        "TargetFinance": {
+          "id": "Finance",
+          "name": "Finance"
         }
       }
     },

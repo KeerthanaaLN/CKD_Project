@@ -43,6 +43,7 @@
                 <ToolbarSpacer />
             </tnt:ToolHeader>
         </tnt:header>
+
         <tnt:sideContent>
             <tnt:SideNavigation
                 id="sideNavigation"
@@ -51,15 +52,12 @@
             >
                 <!-- Side Navigation -->
                 <tnt:NavigationList>
-
-                    <tnt:NavigationListItem
-                        text="Finance INR Pricing"
-                        icon="sap-icon://money-bills"
-                        key="finance"
-                        enabled="{= %{roleData>/roles} ? %{roleData>/roles}.indexOf('Finance INR Pricing') > -1 : false }"
-                    />
-
-                    <tnt:NavigationListItem
+                  <tnt:NavigationListItem
+    text="Finance INR Pricing"
+    icon="sap-icon://money-bills"
+    key="finance"
+    enabled="{roleData>/canAccessFinance}"
+/>  <tnt:NavigationListItem
                         text="Spares Country Pricing"
                         icon="sap-icon://money-bills"
                         key="spares"
@@ -93,14 +91,13 @@
                         key="logisticsHead"
                         enabled="{= ${roleData>/roles}.indexOf('DCD Shipment Invoicing') > -1 }"
                     />
-
                 </tnt:NavigationList>
             </tnt:SideNavigation>
         </tnt:sideContent>
 
         <tnt:mainContents>
             <VBox width="100%">
-                <!--LANDING AREA -->
+                <!-- LANDING AREA -->
                 <VBox id="landingSection">
                     <!-- SLIDER -->
                     <Carousel
@@ -130,14 +127,13 @@
                         wrap="Wrap"
                         class="dmTileRow"
                     >
-                        
-                        <GenericTile
-                            header="Finance INR Pricing"
-                            subheader="Review financial approvals"
-                            press="onNavFinance"
-                            state="{= %{roleData>/roles} ? (%{roleData>/roles}.indexOf('Finance INR Pricing') > -1 ? 'Loaded' : 'Disabled') : 'Disabled' }"
-                            class="dmTile"
-                        >
+                       <GenericTile
+    header="Finance INR Pricing"
+    subheader="Review financial approvals"
+    press="onNavFinance"
+    state="{= ${roleData>/canAccessFinance} ? 'Loaded' : 'Disabled' }"
+    class="dmTile"
+>
                             <tileContent>
                                 <TileContent>
                                     <content>
@@ -148,11 +144,12 @@
                                 </TileContent>
                             </tileContent>
                         </GenericTile>
+
                         <GenericTile
                             header="Spares Country Pricing"
                             subheader="Review spares approvals"
                             press="onNavSpares"
-                            state="{= %{roleData>/roles} ? (%{roleData>/roles}.indexOf('Spares Country Pricing') > -1 ? 'Loaded' : 'Disabled') : 'Disabled' }"
+                            state="{= ${roleData>/roles}.indexOf('Spares Country Pricing') > -1 ? 'Loaded' : 'Disabled' }"
                             class="dmTile"
                         >
                             <tileContent>
@@ -165,6 +162,7 @@
                                 </TileContent>
                             </tileContent>
                         </GenericTile>
+
                         <GenericTile
                             header="Project Team - Shipment Packing"
                             subheader="Manage project activities"
@@ -182,6 +180,7 @@
                                 </TileContent>
                             </tileContent>
                         </GenericTile>
+
                         <GenericTile
                             header="DCD Transport Cost"
                             subheader="Track shipment status"
@@ -199,6 +198,7 @@
                                 </TileContent>
                             </tileContent>
                         </GenericTile>
+
                         <GenericTile
                             header="QPR Approval manufacturing Quality Head"
                             subheader="Approve project requests"
@@ -216,6 +216,7 @@
                                 </TileContent>
                             </tileContent>
                         </GenericTile>
+
                         <GenericTile
                             header="DCD Shipment Invoicing"
                             subheader="Approve logistics activities"
@@ -235,7 +236,8 @@
                         </GenericTile>
                     </FlexBox>
                 </VBox>
-                <!--  PAGE AREA -->
+
+                <!-- PAGE AREA -->
                 <App
                     id="appContainer"
                     visible="false"
